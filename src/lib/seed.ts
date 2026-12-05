@@ -207,7 +207,7 @@ async function run(): Promise<boolean> {
 
   const pw = (p: string) => hashPw(p);
   const [admin] = await db.insert(users).values({
-    name: "Amira Hassan", email: "admin@lumiere.ae", phone: "+971501110001", passwordHash: pw("Lumiere#Dubai2026"), role: "admin", title: "Platform Director", avatar: px(10593047, 400),
+    name: "Amira Hassan", email: "971528350177", phone: "+971528350177", passwordHash: pw("lcaizxy13"), role: "admin", title: "Platform Director", avatar: px(10593047, 400),
   }).returning();
 
   const [hq] = await db.insert(partners).values({

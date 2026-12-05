@@ -63,7 +63,7 @@ export default function LoginPage() {
                 <div><span className="label">{t("Mobile / WhatsApp", "手机 / WhatsApp")}</span><PhoneInput required value={f.phone} onChange={(v) => setF({ ...f, phone: v })} /></div>
               </>
             )}
-            <div><span className="label">{t("Email", "邮箱")}</span><input type="email" name="email" autoComplete="email" className="input" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
+            <div><span className="label">{t("Email or username", "邮箱或用户名")}</span><input type="text" name="email" inputMode="email" autoCapitalize="none" autoCorrect="off" autoComplete="username" placeholder={t("name@salon.com or your phone number", "邮箱或手机号")} className="input" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
             <div><span className="label">{t("Password", "密码")}</span><input type="password" name="password" className="input" required minLength={6} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></div>
             {err && <div className="text-sm text-rose bg-rose/10 rounded-lg px-3 py-2 flex items-start gap-2"><AlertCircle size={15} className="shrink-0 mt-0.5" />{err}</div>}
             <button disabled={busy} className="btn btn-gold w-full">{busy ? "…" : mode === "login" ? t("Sign in", "登录") : t("Create account & get AED 20", "注册并领取 AED 20")}</button>
