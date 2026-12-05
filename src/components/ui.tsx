@@ -25,8 +25,8 @@ export function Stat({ label, value, sub, icon, dark }: { label: string; value: 
 
 export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   return (
-    <div className="fixed inset-0 z-[70] bg-ink/50 backdrop-blur-sm grid place-items-center p-4" onClick={onClose}>
-      <div className={`card w-full ${wide ? "max-w-3xl" : "max-w-lg"} max-h-[90vh] overflow-auto slide-in`} onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-[70] bg-ink/50 backdrop-blur-sm overflow-y-auto p-4 flex min-h-full items-start sm:items-center justify-center" onClick={onClose}>
+      <div className={`card w-full ${wide ? "max-w-3xl" : "max-w-lg"} max-h-[85vh] overflow-auto slide-in my-auto`} onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 py-4 border-b border-gold/10 sticky top-0 bg-white z-10">
           <h3 className="font-display text-2xl">{title}</h3>
           <button onClick={onClose} className="p-1 rounded-full hover:bg-cream"><X size={18} /></button>
