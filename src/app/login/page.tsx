@@ -69,7 +69,6 @@ export default function LoginPage() {
             <button disabled={busy} className="btn btn-gold w-full">{busy ? "…" : mode === "login" ? t("Sign in", "登录") : t("Create account & get AED 20", "注册并领取 AED 20")}</button>
           </form>
 
-          <p className="mt-6 text-[11px] text-stone-400 leading-relaxed">{t("Accounts are created by the platform. Staff and partner salons receive their sign-in details from the admin console.", "账号由平台统一开通，员工与加盟商的门店账号由总后台发放。")}</p>
           <div className="flex items-center justify-between mt-8 text-xs">
             <Link href="/" className="tracking-widest uppercase text-gold-dark">← {t("Back to home", "返回首页")}</Link>
             <Link href="/join" className="text-stone-500 underline underline-offset-4">{t("Apply as a partner salon", "申请成为加盟商")}</Link>
