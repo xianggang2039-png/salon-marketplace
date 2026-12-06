@@ -120,10 +120,10 @@ export default function StaffClient(props: { tab: string; user: PublicUser; part
   const accent = (
     <div className={`rounded-2xl p-4 ${shift ? "bg-emerald-600" : "bg-white/10 lg:bg-white/10"} text-white`}>
       <div className="flex items-center justify-between">
-        <div><div className="text-[10px] tracking-widest uppercase opacity-80">{shift ? t("On duty", "上班中") : t("Off duty", "已下班")}</div><div className="font-display text-xl">{shift ? `${hoursOn} h` : "—"}</div></div>
-        <button disabled={busy} onClick={() => act({ action: shift ? "clockOut" : "clockIn" })} className={`h-12 w-12 rounded-full grid place-items-center ${shift ? "bg-white text-emerald-700" : "bg-gold text-white pulse-ring"}`}><Power size={20} /></button>
+        <div><div className="text-[11px] tracking-widest uppercase opacity-80">{shift ? t("On duty", "上班中") : t("Off duty", "已下班")}</div><div className="font-display text-xl">{shift ? `${hoursOn} h` : "—"}</div></div>
+        <button disabled={busy} aria-label={shift ? "Clock out" : "Clock in"} onClick={() => act({ action: shift ? "clockOut" : "clockIn" })} className={`h-12 w-12 rounded-full grid place-items-center ${shift ? "bg-white text-emerald-700" : "bg-gold text-white pulse-ring"}`}><Power size={20} /></button>
       </div>
-      <div className="text-[10px] opacity-70 mt-1">{shift ? `${t("Since", "开始于")} ${fmtDate(shift.clockIn)}${shift.auto ? " · auto" : ""}` : user.autoShift ? t(`Fixed shift ${user.workStart}–${user.workEnd}`, `固定班次 ${user.workStart}–${user.workEnd}`) : t("Tap to clock in", "点击上班打卡")}</div>
+      <div className="text-[11px] opacity-70 mt-1">{shift ? `${t("Since", "开始于")} ${fmtDate(shift.clockIn)}${shift.auto ? " · auto" : ""}` : user.autoShift ? t(`Fixed shift ${user.workStart}–${user.workEnd}`, `固定班次 ${user.workStart}–${user.workEnd}`) : t("Tap to clock in", "点击上班打卡")}</div>
     </div>
   );
 
@@ -210,7 +210,7 @@ export default function StaffClient(props: { tab: string; user: PublicUser; part
         );
       })()}
 
-      {props.tab === "radio" && <Radio />}
+      {props.tab === "radio" && <Radio currentUser={{ id: user.id, name: user.name, role: user.role, partnerId: user.partnerId ?? null }} />}
       {props.tab === "messages" && <Chat />}
 
       {props.tab === "profile" && (

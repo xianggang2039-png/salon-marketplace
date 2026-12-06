@@ -14,7 +14,7 @@ export function Stat({ label, value, sub, icon, dark }: { label: string; value: 
   return (
     <div className={`rounded-2xl p-4 sm:p-5 min-w-0 ${dark ? "bg-ink text-white" : "card"}`}>
       <div className="flex items-center justify-between">
-        <span className={`text-[10px] tracking-[.2em] uppercase ${dark ? "text-gold-light" : "text-stone-400"}`}>{label}</span>
+        <span className={`text-[11px] tracking-[.2em] uppercase ${dark ? "text-gold-light" : "text-stone-400"}`}>{label}</span>
         {icon && <span className={dark ? "text-gold-light" : "text-gold"}>{icon}</span>}
       </div>
       <div className="num text-[22px] sm:text-3xl mt-2 whitespace-nowrap">{value}</div>
@@ -25,8 +25,8 @@ export function Stat({ label, value, sub, icon, dark }: { label: string; value: 
 
 export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   return (
-    <div className="fixed inset-0 z-[70] bg-ink/50 backdrop-blur-sm overflow-y-auto p-4 flex min-h-full items-start sm:items-center justify-center" onClick={onClose}>
-      <div className={`card w-full ${wide ? "max-w-3xl" : "max-w-lg"} max-h-[85vh] overflow-auto slide-in my-auto`} onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-[70] bg-ink/50 backdrop-blur-sm grid place-items-center p-4" onClick={onClose}>
+      <div className={`card w-full ${wide ? "max-w-3xl" : "max-w-lg"} max-h-[90vh] overflow-auto slide-in`} onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-6 py-4 border-b border-gold/10 sticky top-0 bg-white z-10">
           <h3 className="font-display text-2xl">{title}</h3>
           <button onClick={onClose} className="p-1 rounded-full hover:bg-cream"><X size={18} /></button>
@@ -57,7 +57,7 @@ export function Avatar({ src, name, size = 40 }: { src?: string | null; name: st
 export function WaButton({ phone, text, small }: { phone: string; text?: string; small?: boolean }) {
   if (!phone) return null;
   return (
-    <a href={wa(phone, text)} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1 rounded-full bg-[#25D366] text-white ${small ? "px-2.5 py-1 text-[11px]" : "px-3.5 py-1.5 text-xs"} hover:brightness-110`}>
+    <a href={wa(phone, text)} target="_blank" rel="noreferrer" aria-label="WhatsApp" className={`inline-flex items-center gap-1 rounded-full bg-[#0b7a5c] text-white ${small ? "px-2.5 py-1 text-[11px]" : "px-3.5 py-1.5 text-xs"} hover:brightness-110`}>
       <MessageCircle size={small ? 12 : 14} /> WhatsApp
     </a>
   );
@@ -154,7 +154,7 @@ export function MultiImageUpload({ value, onChange }: { value: string; onChange:
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt="" className="h-20 w-20 rounded-xl object-cover border hairline" />
               <button type="button" onClick={() => write(list.filter((_, k) => k !== i))} aria-label="Remove photo" className="absolute -top-1.5 -right-1.5 h-6 w-6 rounded-full bg-rose text-white grid place-items-center shadow"><X size={12} /></button>
-              {i > 0 && <button type="button" onClick={() => { const n = [...list]; const [x] = n.splice(i, 1); n.splice(i - 1, 0, x); write(n); }} aria-label="Move left" className="absolute bottom-1 left-1 h-6 w-6 rounded-full bg-white/90 grid place-items-center shadow text-[10px]">←</button>}
+              {i > 0 && <button type="button" onClick={() => { const n = [...list]; const [x] = n.splice(i, 1); n.splice(i - 1, 0, x); write(n); }} aria-label="Move left" className="absolute bottom-1 left-1 h-6 w-6 rounded-full bg-white/90 grid place-items-center shadow text-[11px]">←</button>}
             </div>
           ))}
         </div>
@@ -165,7 +165,7 @@ export function MultiImageUpload({ value, onChange }: { value: string; onChange:
         <input className="input !w-48 text-xs" placeholder={t("…or paste image URL", "…或粘贴图片链接")} value={url} onChange={(e) => setUrl(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { add(url.trim()); setUrl(""); } }} />
         <button type="button" onClick={() => { add(url.trim()); setUrl(""); }} className="btn btn-outline btn-sm">{t("Add URL", "添加链接")}</button>
       </div>
-      <p className="text-[10px] text-stone-400">{t("First photo is the main profile picture; drag order with the ← button.", "第一张为主图；可用 ← 按钮调整顺序。")}</p>
+      <p className="text-[11px] text-stone-400">{t("First photo is the main profile picture; drag order with the ← button.", "第一张为主图；可用 ← 按钮调整顺序。")}</p>
     </div>
   );
 }

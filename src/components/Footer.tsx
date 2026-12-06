@@ -14,27 +14,27 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-16 grid gap-12 md:grid-cols-4">
         <div>
           <div className="font-display text-3xl tracking-[.18em] text-white">LUMIÈRE</div>
-          <div className="text-[9px] tracking-[.5em] text-gold mt-1">DUBAI · LADIES SALON</div>
+          <div className="text-[11px] tracking-[.5em] text-gold mt-1">DUBAI · LADIES SALON</div>
           <p className="mt-5 text-sm leading-relaxed text-white/60">{t("A curated network of Dubai's finest ladies salons and independent beauty artists — in salon or at your home.", "迪拜精选女士沙龙与独立美容师网络 —— 门店或上门，尽享奢华。")}</p>
           <div className="flex gap-3 mt-6">
-            <a href="https://instagram.com" className="h-10 w-10 rounded-full border border-white/20 grid place-items-center hover:bg-gold hover:border-gold transition"><Instagram size={16} /></a>
-            <a href={wa("+971501110001", "Hello Lumière!")} className="h-10 w-10 rounded-full border border-white/20 grid place-items-center hover:bg-gold hover:border-gold transition"><MessageCircle size={16} /></a>
+            <a href="https://instagram.com" aria-label="Instagram" className="h-11 w-11 rounded-full border border-white/20 grid place-items-center hover:bg-gold hover:border-gold transition"><Instagram size={16} /></a>
+            <a href={wa("+971501110001", "Hello Lumière!")} aria-label="WhatsApp" className="h-11 w-11 rounded-full border border-white/20 grid place-items-center hover:bg-gold hover:border-gold transition"><MessageCircle size={16} /></a>
           </div>
         </div>
         <div>
           <div className="eyebrow mb-5">{t("Services", "服务")}</div>
           <ul className="space-y-2 text-sm">
-            {CATEGORIES.slice(0, 7).map((c) => <li key={c.slug}><Link href={`/services?cat=${c.slug}`} className="hover:text-gold">{lang === "zh" ? c.zh : c.en}</Link></li>)}
+            {CATEGORIES.slice(0, 7).map((c) => <li key={c.slug}><Link href={`/services?cat=${c.slug}`} className="hover:text-gold inline-block py-1">{lang === "zh" ? c.zh : c.en}</Link></li>)}
           </ul>
         </div>
         <div>
           <div className="eyebrow mb-5">{t("Lumière", "关于")}</div>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/book?type=home" className="hover:text-gold">{t("Home service", "上门服务")}</Link></li>
-            <li><Link href="/salons" className="hover:text-gold">{t("Salons & artists", "门店与美容师")}</Link></li>
-            <li><Link href="/membership" className="hover:text-gold">{t("Membership", "会员计划")}</Link></li>
-            <li><Link href="/join" className="hover:text-gold">{t("Become a partner", "成为合作伙伴")}</Link></li>
-            <li><Link href="/account" className="hover:text-gold">{t("Member centre", "会员中心")}</Link></li>
+            <li><Link href="/book?type=home" className="hover:text-gold inline-block py-1">{t("Home service", "上门服务")}</Link></li>
+            <li><Link href="/salons" className="hover:text-gold inline-block py-1">{t("Salons & artists", "门店与美容师")}</Link></li>
+            <li><Link href="/membership" className="hover:text-gold inline-block py-1">{t("Membership", "会员计划")}</Link></li>
+            <li><Link href="/join" className="hover:text-gold inline-block py-1">{t("Become a partner", "成为合作伙伴")}</Link></li>
+            <li><Link href="/account" className="hover:text-gold inline-block py-1">{t("Member centre", "会员中心")}</Link></li>
           </ul>
         </div>
         <div>

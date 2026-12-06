@@ -37,7 +37,7 @@ export function PeoplePanel({ users, partners, kind, isAdmin, base, stats }: { u
             {list.map((u) => (
               <tr key={u.id} className={!u.active ? "opacity-50" : ""}>
                 <td><div className="flex items-center gap-3"><Avatar src={u.avatar} name={u.name} size={38} /><div><div className="font-medium">{u.name}</div><div className="text-[11px] text-stone-400">{u.title || u.email}</div></div></div></td>
-                <td><div className="text-xs">{u.phone}</div><div className="flex gap-1 mt-1"><WaButton phone={u.phone} small /><Link href={`${base}?tab=messages&with=${u.id}`} className="chip bg-cream"><MessageSquare size={10} />{t("Chat", "聊天")}</Link></div></td>
+                <td><div className="text-xs">{u.phone}</div><div className="flex gap-1 mt-1"><WaButton phone={u.phone} small /><Link href={`${base}?tab=messages&with=${u.id}`} aria-label={`Chat with ${u.name}`} className="chip bg-cream"><MessageSquare size={10} />{t("Chat", "聊天")}</Link></div></td>
                 {kind === "customer" ? (
                   <><td><span className="chip bg-gold/10 text-gold-dark">{u.tier}</span><div className="text-xs mt-1">{u.points.toLocaleString()} pts</div></td><td>{stats?.[u.id]?.n || 0} · {aed(stats?.[u.id]?.spend || 0)}</td><td className="text-xs">{u.area}</td></>
                 ) : (
@@ -139,9 +139,9 @@ export function PartnersPanel({ partners, owners, stats }: { partners: PartnerRo
                 <div className="text-xs text-stone-500">{p.area} · {p.address}</div>
                 {o && <div className="flex items-center gap-2 mt-3 text-sm"><Avatar src={o.avatar} name={o.name} size={28} />{o.name}<WaButton phone={o.phone} small /></div>}
                 <div className="grid grid-cols-3 gap-2 mt-4 text-center">
-                  <div className="bg-cream rounded-xl p-2"><div className="text-[10px] text-stone-500 uppercase">{t("Jobs", "订单")}</div><div className="font-display text-lg">{s.n}</div></div>
-                  <div className="bg-cream rounded-xl p-2"><div className="text-[10px] text-stone-500 uppercase">{t("Gross", "营业额")}</div><div className="font-display text-lg">{Math.round(s.gross).toLocaleString()}</div></div>
-                  <div className="bg-cream rounded-xl p-2"><div className="text-[10px] text-stone-500 uppercase">{t("Our cut", "平台抽佣")}</div><div className="font-display text-lg text-gold-dark">{Math.round(s.fee).toLocaleString()}</div></div>
+                  <div className="bg-cream rounded-xl p-2"><div className="text-[11px] text-stone-500 uppercase">{t("Jobs", "订单")}</div><div className="font-display text-lg">{s.n}</div></div>
+                  <div className="bg-cream rounded-xl p-2"><div className="text-[11px] text-stone-500 uppercase">{t("Gross", "营业额")}</div><div className="font-display text-lg">{Math.round(s.gross).toLocaleString()}</div></div>
+                  <div className="bg-cream rounded-xl p-2"><div className="text-[11px] text-stone-500 uppercase">{t("Our cut", "平台抽佣")}</div><div className="font-display text-lg text-gold-dark">{Math.round(s.fee).toLocaleString()}</div></div>
                 </div>
                 <div className="flex items-center gap-2 mt-4">
                   <span className="text-xs text-stone-500">{t("Commission", "抽佣比例")}</span>

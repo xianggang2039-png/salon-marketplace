@@ -13,26 +13,6 @@ export async function GET() {
   return Response.json({ ok: true, user: u ? { id: u.id, name: u.name, role: u.role } : null });
 }
 
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_FAILS = 5;
-const attempts = new Map<string, { n: number; until: number }>();
-
-function ipOf(req: Request) {
-  return (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
-}
-function lockedFor(key: string) {
-  const a = attempts.get(key);
-  if (!a || a.n < MAX_FAILS) return 0;
-  const left = a.until - Date.now();
-  return left > 0 ? Math.ceil(left / 60000) : 0;
-}
-function noteFail(key: string) {
-  const a = attempts.get(key);
-  const n = (a && a.until > Date.now() ? a.n : 0) + 1;
-  attempts.set(key, { n, until: Date.now() + WINDOW_MS });
-  if (attempts.size > 5000) attempts.clear();
-}
-
 export async function POST(req: Request) {
   await ensureSeed();
   const b = await req.json().catch(() => ({}));
@@ -48,23 +28,12 @@ export async function POST(req: Request) {
       return Response.json({ ok: true });
     }
     if (b.action === "login") {
-      const gate = `${email}|${ipOf(req)}`;
-      const wait = lockedFor(gate);
-      if (wait) return Response.json({ ok: false, error: `Too many sign-in attempts. Try again in ${wait} minute${wait > 1 ? "s" : ""}.` }, { status: 429 });
-      let [u] = await db.select().from(users).where(eq(users.email, email));
-      if (!u) {
-        // allow signing in with the phone number on file
-        const digits = String(b.email || "").replace(/\D/g, "");
-        if (digits) {
-          const [byPhone] = await db.select().from(users).where(sql`regexp_replace(${users.phone}, '\\D', '', 'g') = ${digits}`).limit(1);
-          u = byPhone ?? u;
-        }
-      }
-      if (!u || !checkPw(String(b.password || ""), u.passwordHash)) {
-        noteFail(gate);
-        return Response.json({ ok: false, error: "Invalid email or password" });
-      }
-      attempts.delete(gate);
+      const phoneDigits = String(b.phone || "").replace(/\D/g, "");
+      const wantsPhone = b.usePhone === "1" || b.usePhone === true || (!email && phoneDigits.length >= 7);
+      const [u] = wantsPhone
+        ? await db.select().from(users).where(sql`regexp_replace(${users.phone}, '\\D', '', 'g') = ${phoneDigits}`)
+        : await db.select().from(users).where(eq(users.email, email));
+      if (!u || !checkPw(String(b.password || ""), u.passwordHash)) return Response.json({ ok: false, error: wantsPhone ? "Invalid phone number or password" : "Invalid email or password" });
       if (!u.active) return Response.json({ ok: false, error: "Account disabled — please contact support" });
       const token = await createSession(u.id, u.role);
       return Response.json({ ok: true, redirect: ROLE_HOME[u.role] || "/", token, userId: u.id });

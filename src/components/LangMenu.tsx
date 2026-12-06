@@ -24,7 +24,7 @@ export default function LangMenu({ light, block, compact }: { light?: boolean; b
   };
   return (
     <div ref={ref} className={`relative notranslate ${block ? "w-full" : ""}`} translate="no">
-      <button onClick={() => setOpen(!open)} aria-label="Language" className={`group flex items-center gap-2 rounded-full ${compact ? "p-2 sm:pl-2 sm:pr-3 sm:py-1.5" : "pl-2 pr-3 py-1.5"} border transition ${block ? "w-full justify-center py-2.5" : ""} ${light ? "border-white/30 hover:bg-white/10" : "border-gold/30 hover:bg-cream"}`}>
+      <button onClick={() => setOpen(!open)} aria-label="Language" className={`group flex items-center gap-2 rounded-full ${compact ? "p-2.5 sm:pl-2 sm:pr-3 sm:py-1.5" : "pl-2 pr-3 py-1.5"} border transition ${block ? "w-full justify-center py-2.5" : ""} ${light ? "border-white/30 hover:bg-white/10" : "border-gold/30 hover:bg-cream"}`}>
         <Globe size={17} strokeWidth={1.5} className={`transition-transform duration-700 group-hover:rotate-[200deg] ${light ? "" : "text-gold"}`} />
         <span className={`text-[11px] tracking-[.15em] uppercase ${compact ? "hidden sm:inline" : ""}`}>{cur.code === "en" ? "EN" : cur.native}</span>
       </button>
@@ -38,12 +38,12 @@ export default function LangMenu({ light, block, compact }: { light?: boolean; b
             {LANGS.map((l) => (
               <button key={l.code} onClick={() => pick(l.code)} className={`w-full flex items-center gap-3 rounded-xl px-2.5 py-2.5 text-left transition ${ui === l.code ? "bg-ink text-white" : "hover:bg-cream"}`}>
                 <span className={`h-8 w-8 rounded-full grid place-items-center text-xs font-medium shrink-0 ${ui === l.code ? "bg-gold text-white" : "bg-cream text-gold-dark"}`}>{l.short}</span>
-                <span className="flex-1 min-w-0"><span className="block text-sm">{l.native}</span><span className={`block text-[10px] ${ui === l.code ? "text-white/60" : "text-stone-400"}`}>{l.label}</span></span>
+                <span className="flex-1 min-w-0"><span className="block text-sm">{l.native}</span><span className={`block text-[11px] ${ui === l.code ? "text-white/60" : "text-stone-400"}`}>{l.label}</span></span>
                 {going === l.code ? <span className="h-3.5 w-3.5 rounded-full border-2 border-gold border-t-transparent animate-spin" /> : ui === l.code && <Check size={15} className="text-gold-light shrink-0" />}
               </button>
             ))}
           </div>
-          <div className="px-3 py-2 text-[10px] text-stone-400 border-t hairline">{t("Prices are always shown in AED.", "价格始终以 AED 显示。")}</div>
+          <div className="px-3 py-2 text-[11px] text-stone-400 border-t hairline">{t("Prices are always shown in AED.", "价格始终以 AED 显示。")}</div>
         </div>
       )}
     </div>

@@ -50,7 +50,7 @@ export default function InventoryPanel({ warehouses, items, moves, partners, use
                 <td className="font-medium">{i.name}</td>
                 <td className="text-xs">{whName(i.warehouseId)}</td>
                 <td className="text-xs">{i.category}</td>
-                <td><span className={`font-display text-xl ${i.stock <= i.minStock ? "text-rose" : ""}`}>{i.stock}</span> <span className="text-xs text-stone-400">{i.unit}</span>{i.stock <= i.minStock && <div className="text-[10px] text-rose">⚠ {t("min", "最低")} {i.minStock}</div>}</td>
+                <td><span className={`font-display text-xl ${i.stock <= i.minStock ? "text-rose" : ""}`}>{i.stock}</span> <span className="text-xs text-stone-400">{i.unit}</span>{i.stock <= i.minStock && <div className="text-[11px] text-rose">⚠ {t("min", "最低")} {i.minStock}</div>}</td>
                 <td>{aed(i.cost)}</td>
                 <td className="whitespace-nowrap">
                   <button onClick={() => setMove({ item: i, type: "in", qty: "", note: "", toWarehouseId: "" })} className="chip bg-emerald-50 text-emerald-700 mr-1"><ArrowDownToLine size={11} />{t("In", "入库")}</button>

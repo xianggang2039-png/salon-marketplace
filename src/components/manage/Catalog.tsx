@@ -31,7 +31,7 @@ export function ServicesPanel({ services }: { services: ServiceRow[] }) {
               <div className="absolute top-2 left-2 flex gap-1">{s.popular && <span className="chip bg-gold text-white">★</span>}{s.home && <span className="chip bg-white/90"><Home size={10} /></span>}</div>
             </div>
             <div className="p-4">
-              <div className="text-[10px] uppercase tracking-wider text-gold">{catName(s.category, lang)}</div>
+              <div className="text-[11px] uppercase tracking-wider text-gold">{catName(s.category, lang)}</div>
               <div className="font-medium leading-tight mt-1">{lang === "zh" ? s.nameZh : s.nameEn}</div>
               <div className="flex justify-between items-center mt-2 text-sm"><span className="text-gold-dark font-medium">{aed(s.price)}</span><span className="text-xs text-stone-400">{s.duration} min</span></div>
               <div className="flex gap-1 mt-3">
@@ -80,7 +80,7 @@ export function BannersPanel({ banners }: { banners: BannerRow[] }) {
             <div className="relative h-48">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={b.image} alt="" className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-r from-ink/80 to-transparent p-5 flex flex-col justify-end text-white"><div className="text-[10px] tracking-widest text-gold-light">#{b.sort}</div><div className="font-display text-2xl">{b.titleEn}</div><div className="text-xs text-white/70">{b.titleZh}</div></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-ink/80 to-transparent p-5 flex flex-col justify-end text-white"><div className="text-[11px] tracking-widest text-gold-light">#{b.sort}</div><div className="font-display text-2xl">{b.titleEn}</div><div className="text-xs text-white/70">{b.titleZh}</div></div>
             </div>
             <div className="p-3 flex gap-2"><button onClick={() => setEdit({ ...b })} className="btn btn-outline btn-sm flex-1"><Pencil size={12} />{t("Edit", "编辑")}</button><button onClick={() => ask(t("Delete this slide?", "删除这张轮播图？"), true).then((ok) => { if (ok) act({ action: "banner.delete", id: b.id }); })} className="btn btn-outline btn-sm"><Trash2 size={12} /></button></div>
           </div>

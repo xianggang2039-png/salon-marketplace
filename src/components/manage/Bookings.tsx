@@ -40,9 +40,9 @@ export default function BookingsPanel({ bookings, staff, partners, isAdmin, base
       </div>
       <div className="card p-3 flex flex-wrap gap-2 items-center">
         <div className="relative flex-1 min-w-[200px]"><Search size={14} className="absolute left-3 top-3 text-stone-400" /><input className="input pl-8" placeholder={t("Search code, client, phone, staff…", "搜索编号、客户、电话、员工…")} value={q} onChange={(e) => setQ(e.target.value)} /></div>
-        <input type="date" className="input w-auto" value={date} onChange={(e) => setDate(e.target.value)} />
-        <select className="input w-auto" value={type} onChange={(e) => setType(e.target.value)}><option value="">{t("All types", "全部类型")}</option><option value="store">{t("Salon", "到店")}</option><option value="home">{t("At home", "上门")}</option></select>
-        {isAdmin && <select className="input w-auto" value={pf} onChange={(e) => setPf(e.target.value)}><option value="">{t("All partners", "全部门店")}</option>{partners.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>}
+        <input type="date" aria-label="Filter by date" className="input w-auto" value={date} onChange={(e) => setDate(e.target.value)} />
+        <select aria-label="Filter by type" className="input w-auto" value={type} onChange={(e) => setType(e.target.value)}><option value="">{t("All types", "全部类型")}</option><option value="store">{t("Salon", "到店")}</option><option value="home">{t("At home", "上门")}</option></select>
+        {isAdmin && <select aria-label="Filter by partner" className="input w-auto" value={pf} onChange={(e) => setPf(e.target.value)}><option value="">{t("All partners", "全部门店")}</option>{partners.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>}
         <button onClick={exportCsv} className="btn btn-outline btn-sm"><Download size={13} />CSV</button>
       </div>
       <div className="card overflow-x-auto">
@@ -54,11 +54,11 @@ export default function BookingsPanel({ bookings, staff, partners, isAdmin, base
               return (
                 <tr key={b.id}>
                   <td><div className="font-mono text-xs">{b.code}</div><div className="mt-0.5">{b.type === "home" ? <span className="chip bg-ink text-white"><Home size={10} />{t("At home", "上门")}</span> : <span className="chip bg-cream"><Store size={10} />{t("Salon", "到店")}</span>}</div></td>
-                  <td><div className="font-medium">{b.customerName}</div><div className="flex gap-1 mt-1"><WaButton phone={b.customerPhone} small text={`Hello ${b.customerName}, Lumière here regarding booking ${b.code}.`} /><Link href={`${base}?tab=messages&with=${b.customerId}`} className="chip bg-cream"><MessageSquare size={10} /></Link></div></td>
+                  <td><div className="font-medium">{b.customerName}</div><div className="flex gap-1 mt-1"><WaButton phone={b.customerPhone} small text={`Hello ${b.customerName}, Lumière here regarding booking ${b.code}.`} /><Link href={`${base}?tab=messages&with=${b.customerId}`} aria-label="Chat with client" className="chip bg-cream"><MessageSquare size={10} /></Link></div></td>
                   <td className="whitespace-nowrap">{b.date}<div className="text-xs text-stone-400">{b.time} · {b.area}</div></td>
                   {isAdmin && <td className="max-w-[150px] truncate">{b.partnerName}</td>}
                   <td>
-                    <select disabled={busy || ["completed", "cancelled"].includes(b.status)} className="input py-1 text-xs w-36" value={b.staffId || ""} onChange={(e) => act({ action: "booking.update", id: b.id, staffId: e.target.value || null })}>
+                    <select aria-label="Assign artist" disabled={busy || ["completed", "cancelled"].includes(b.status)} className="input py-1 text-xs w-36" value={b.staffId || ""} onChange={(e) => act({ action: "booking.update", id: b.id, staffId: e.target.value || null })}>
                       <option value="">{t("— Unassigned —", "— 未分配 —")}</option>
                       {team.map((s) => <option key={s.id} value={s.id}>{s.onDuty ? "● " : ""}{s.name}</option>)}
                     </select>
@@ -66,7 +66,7 @@ export default function BookingsPanel({ bookings, staff, partners, isAdmin, base
                   <td><StatusBadge s={b.status} /></td>
                   <td className="whitespace-nowrap font-medium">{aed(b.total)}</td>
                   <td className="text-xs whitespace-nowrap">{b.paymentMethod}{b.paid ? " ✓" : ""}{b.cashCollected ? <div className="text-stone-400">{t("cash", "现金")} {aed(b.cashCollected)}</div> : null}</td>
-                  <td><button onClick={() => { setView(b); setCash(String(r2(b.total - b.cardPaid))); setNotes(b.notes); }} className="p-2 rounded-full hover:bg-cream"><Eye size={15} /></button></td>
+                  <td><button aria-label="View booking" onClick={() => { setView(b); setCash(String(r2(b.total - b.cardPaid))); setNotes(b.notes); }} className="p-2.5 rounded-full hover:bg-cream"><Eye size={15} /></button></td>
                 </tr>
               );
             })}

@@ -72,7 +72,7 @@ export default function Chat({ initialWith }: { initialWith?: number }) {
               {contacts.filter((c) => c.name.toLowerCase().includes(q.toLowerCase())).map((c) => (
                 <button key={`${c.role}-${c.id}`} onClick={() => { setActive(c); setPicker(false); }} className="w-full flex items-center gap-2 px-2 py-2 rounded-lg hover:bg-white text-left">
                   {c.role === "platform" ? <span className="h-8 w-8 rounded-full bg-ink grid place-items-center"><Crown size={14} className="text-gold" /></span> : <Avatar src={c.avatar} name={c.name} size={32} />}
-                  <div className="min-w-0"><div className="text-sm truncate">{c.name}</div><div className="text-[10px] uppercase tracking-wider text-gold">{roleLabel(c.role)}{c.sub ? ` · ${c.sub}` : ""}</div></div>
+                  <div className="min-w-0"><div className="text-sm truncate">{c.name}</div><div className="text-[11px] uppercase tracking-wider text-gold">{roleLabel(c.role)}{c.sub ? ` · ${c.sub}` : ""}</div></div>
                 </button>
               ))}
             </div>
@@ -84,8 +84,8 @@ export default function Chat({ initialWith }: { initialWith?: number }) {
             <button key={c.otherId} onClick={() => setActive({ id: c.otherId, name: c.name, avatar: c.avatar, role: c.role, phone: c.phone })} className={`w-full flex items-center gap-3 px-4 py-3 text-left border-b border-stone-50 hover:bg-ivory ${active?.id === c.otherId ? "bg-cream" : ""}`}>
               {c.role === "platform" ? <span className="h-10 w-10 rounded-full bg-ink grid place-items-center shrink-0"><Crown size={16} className="text-gold" /></span> : <Avatar src={c.avatar} name={c.name} size={40} />}
               <div className="flex-1 min-w-0">
-                <div className="flex justify-between gap-2"><span className="text-sm font-medium truncate">{c.name}</span><span className="text-[10px] text-stone-400 shrink-0">{fmtDate(c.at)}</span></div>
-                <div className="flex justify-between gap-2"><span className="text-xs text-stone-500 truncate">{c.last}</span>{c.unread > 0 && <span className="text-[10px] rounded-full bg-gold text-white px-1.5">{c.unread}</span>}</div>
+                <div className="flex justify-between gap-2"><span className="text-sm font-medium truncate">{c.name}</span><span className="text-[11px] text-stone-400 shrink-0">{fmtDate(c.at)}</span></div>
+                <div className="flex justify-between gap-2"><span className="text-xs text-stone-500 truncate">{c.last}</span>{c.unread > 0 && <span className="text-[11px] rounded-full bg-gold text-white px-1.5">{c.unread}</span>}</div>
               </div>
             </button>
           ))}
@@ -97,7 +97,7 @@ export default function Chat({ initialWith }: { initialWith?: number }) {
             <div className="px-5 py-3 border-b border-gold/10 flex items-center gap-3">
               <button className="md:hidden" onClick={() => setActive(null)}><ArrowLeft size={18} /></button>
               {active.role === "platform" ? <span className="h-10 w-10 rounded-full bg-ink grid place-items-center"><Crown size={16} className="text-gold" /></span> : <Avatar src={active.avatar} name={active.name} size={40} />}
-              <div className="flex-1"><div className="font-medium">{active.name}</div><div className="text-[10px] uppercase tracking-wider text-gold">{roleLabel(active.role)}</div></div>
+              <div className="flex-1"><div className="font-medium">{active.name}</div><div className="text-[11px] uppercase tracking-wider text-gold">{roleLabel(active.role)}</div></div>
               <WaButton phone={active.phone} small />
             </div>
             <div className="flex-1 overflow-auto p-5 space-y-3 bg-[#fbf8f3]">
@@ -105,7 +105,7 @@ export default function Chat({ initialWith }: { initialWith?: number }) {
                 <div key={m.id} className={`flex ${m.mine ? "justify-end" : "justify-start"}`}>
                   <div className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm ${m.mine ? "bg-ink text-white rounded-br-sm" : "bg-white border border-gold/15 rounded-bl-sm"}`}>
                     <div className="whitespace-pre-wrap">{m.body}</div>
-                    <div className={`text-[10px] mt-1 ${m.mine ? "text-white/50" : "text-stone-400"}`}>{fmtDate(m.createdAt)}</div>
+                    <div className={`text-[11px] mt-1 ${m.mine ? "text-white/50" : "text-stone-400"}`}>{fmtDate(m.createdAt)}</div>
                   </div>
                 </div>
               ))}

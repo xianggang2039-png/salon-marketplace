@@ -76,15 +76,15 @@ export default function NotificationCenter({ light }: { light?: boolean }) {
   return (
     <>
       <div className="relative">
-        <button onClick={() => setOpen(!open)} className={`relative p-2 rounded-full ${light ? "hover:bg-white/10" : "hover:bg-cream"}`}>
+        <button onClick={() => setOpen(!open)} aria-label="Notifications" className={`relative p-2.5 rounded-full ${light ? "hover:bg-white/10" : "hover:bg-cream"}`}>
           {unread > 0 ? <BellRing size={19} /> : <Bell size={19} />}
-          {unread > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose text-white text-[10px] grid place-items-center">{unread > 99 ? "99+" : unread}</span>}
+          {unread > 0 && <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose text-white text-[11px] grid place-items-center">{unread > 99 ? "99+" : unread}</span>}
         </button>
         {open && (
           <div className="absolute right-0 mt-3 w-[340px] max-w-[90vw] card text-ink p-0 overflow-hidden slide-in z-50">
             <div className="flex items-center justify-between px-4 py-3 bg-ink text-white">
               <span className="font-display text-lg">{t("Notifications", "通知")}</span>
-              <button onClick={markAll} className="text-[10px] tracking-widest uppercase text-gold-light">{t("Mark all read", "全部已读")}</button>
+              <button onClick={markAll} className="text-[11px] tracking-widest uppercase text-gold-light">{t("Mark all read", "全部已读")}</button>
             </div>
             {perm !== "granted" && (
               <button onClick={turnOn} className="w-full text-left px-4 py-3 bg-cream text-xs flex items-center gap-2 border-b border-gold/10">
@@ -100,7 +100,7 @@ export default function NotificationCenter({ light }: { light?: boolean }) {
                     <div className="min-w-0">
                       <div className="text-sm font-medium">{n.title}</div>
                       {n.body && <div className="text-xs text-stone-500 mt-0.5 line-clamp-2">{n.body}</div>}
-                      <div className="text-[10px] text-stone-400 mt-1">{fmtDate(n.createdAt)}</div>
+                      <div className="text-[11px] text-stone-400 mt-1">{fmtDate(n.createdAt)}</div>
                     </div>
                   </div>
                 </Link>

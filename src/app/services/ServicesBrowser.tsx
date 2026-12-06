@@ -48,7 +48,7 @@ export default function ServicesBrowser({ services, initialCat, initialQ, initia
                 <button key={c.slug} onClick={() => pick(c.slug)} className={`w-full flex justify-between px-3 py-2 rounded-xl text-sm ${cat === c.slug ? "bg-ink text-white" : "hover:bg-cream"}`}><span className="text-left">{lang === "zh" ? c.zh : c.en}</span><span className="opacity-60">{filtered.filter((s) => s.category === c.slug).length}</span></button>
               ))}
             </div>
-            <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={home} onChange={(e) => setHome(e.target.checked)} /><Home size={14} className="text-gold" />{t("Home service only", "仅看可上门")}</label>
+            <label className="flex items-center gap-2 text-sm cursor-pointer py-1.5"><input type="checkbox" aria-label="Home service only" className="h-4 w-4 accent-[#92703f]" checked={home} onChange={(e) => setHome(e.target.checked)} /><Home size={14} className="text-gold" />{t("Home service only", "仅看可上门")}</label>
             <div className="rounded-2xl bg-ink text-white p-5">
               <div className="font-display text-xl">{t("Not sure what to book?", "不知道选什么？")}</div>
               <p className="text-xs text-white/60 mt-1">{t("Chat with our concierge for a free consultation.", "联系管家，免费咨询。")}</p>
@@ -80,8 +80,8 @@ export default function ServicesBrowser({ services, initialCat, initialQ, initia
               {(q || home) && <button onClick={() => { setQ(""); setHome(false); }} className="chip bg-cream"><X size={11} />{t("Clear filters", "清除筛选")}</button>}
             </div>
             <div className="inline-flex rounded-full bg-cream p-1">
-              <button onClick={() => setView("grid")} className={`p-2 rounded-full ${view === "grid" ? "bg-ink text-white" : ""}`}><LayoutGrid size={15} /></button>
-              <button onClick={() => setView("list")} className={`p-2 rounded-full ${view === "list" ? "bg-ink text-white" : ""}`}><List size={15} /></button>
+              <button onClick={() => setView("grid")} aria-label="Grid view" className={`p-2.5 rounded-full ${view === "grid" ? "bg-ink text-white" : ""}`}><LayoutGrid size={15} /></button>
+              <button onClick={() => setView("list")} aria-label="List view" className={`p-2.5 rounded-full ${view === "list" ? "bg-ink text-white" : ""}`}><List size={15} /></button>
             </div>
           </div>
 
@@ -99,7 +99,7 @@ export default function ServicesBrowser({ services, initialCat, initialQ, initia
                         <img src={px(c.img, 160)} alt="" className="h-14 w-14 rounded-2xl object-cover" />
                         <div><h2 className="font-display text-3xl sm:text-4xl leading-none">{lang === "zh" ? c.zh : c.en}</h2><div className="text-xs text-stone-500 mt-1">{lang === "zh" ? c.tagZh : c.tagEn}</div></div>
                       </div>
-                      <button onClick={() => pick(c.slug)} className="text-[11px] tracking-[.2em] uppercase text-gold-dark flex items-center gap-1 shrink-0">{t("Open", "进入")}<ArrowRight size={12} /></button>
+                      <button onClick={() => pick(c.slug)} className="text-[11px] tracking-[.2em] uppercase text-gold-dark flex items-center gap-1 shrink-0 py-2">{t("Open", "进入")}<ArrowRight size={12} /></button>
                     </div>
                   )}
                   {view === "grid" ? (

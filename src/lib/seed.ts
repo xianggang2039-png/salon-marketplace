@@ -109,6 +109,11 @@ const S: Row[] = [
   ["makeup", "Bridal Makeup & Hair", "新娘妆发", 3500, 180, 1, 37710473, 1],
   ["makeup", "Bridesmaid / Guest Glam", "伴娘 / 宾客妆", 700, 90, 1, 15416958],
   ["makeup", "Strip Lashes Add-on", "假睫毛加购", 50, 10, 1, 7298696],
+  ["hair", "Basic Hair Cut", "基础剪发", 40, 30, 1, 7755251],
+  ["hair", "Bob Cut", "波波头", 40, 35, 1, 3993467],
+  ["hair", "Layer Cut", "层次剪", 50, 40, 1, 696285],
+  ["treatments", "Protein Treatment", "蛋白护理", 200, 120, 0, 10416604],
+  ["treatments", "Rebonding", "离子拉直", 150, 180, 0, 6503332],
   ["henna", "Henna — One Hand (Simple)", "单手海娜（简约）", 80, 20, 1, 2659721],
   ["henna", "Henna — Both Hands Full", "双手全海娜", 220, 60, 1, 12872530, 1],
   ["henna", "Henna — Feet", "足部海娜", 120, 30, 1, 12899814],
@@ -153,14 +158,33 @@ const daysAgo = (n: number, h = 12) => {
 const ymd = (d: Date) => new Date(d.getTime() + 4 * 3600000).toISOString().slice(0, 10);
 
 /** One-time config upgrades for databases seeded by an earlier version. */
-const CFG_VERSION = 3;
+const CFG_VERSION = 4;
 async function migrate(fresh: boolean) {
   const up = (key: string, value: string) => db.insert(settings).values({ key, value }).onConflictDoUpdate({ target: settings.key, set: { value } });
   const [v] = await db.select().from(settings).where(eq(settings.key, "cfg_version"));
   const ver = fresh ? CFG_VERSION : Number(v?.value || 0);
   if (ver < 2) await up("free_home_over", "300"); // free home visit on orders of AED 300+
   if (ver < 3) await applyBudgetPrices();
+  if (ver < 4) await applyNaturalStarPrices();
   if (fresh || ver < CFG_VERSION) await up("cfg_version", String(CFG_VERSION));
+}
+
+/** v4: align every price to the Natural Star Beauty Saloon Bur Dubai card supplied by the owner. */
+async function applyNaturalStarPrices() {
+  await applyBudgetPrices(); // re-reads BUDGET_PRICES, recalculates bookings
+  // add flyer services that did not exist before (idempotent)
+  const wanted = S.filter((r) => ["Basic Hair Cut", "Bob Cut", "Layer Cut", "Protein Treatment", "Rebonding"].includes(r[1]));
+  for (const r of wanted) {
+    const [exists] = await db.select({ id: services.id }).from(services).where(eq(services.nameEn, r[1]));
+    if (!exists) {
+      await db.insert(services).values({
+        category: r[0], nameEn: r[1], nameZh: r[2], price: BUDGET_PRICES[r[1]] ?? r[3], duration: r[4], home: r[5] === 1, image: px(r[6], 800),
+        popular: false, sort: 500, descEn: DESC[r[0]][0], descZh: DESC[r[0]][1],
+      });
+    }
+  }
+  await db.execute(sql`update banners set sub_en = replace(replace(sub_en, 'AED 250', 'AED 150'), 'AED 110', 'AED 80'), sub_zh = replace(replace(sub_zh, 'AED 250', 'AED 150'), 'AED 110', 'AED 80') where title_en in ('Keratin & Hair Botox Rituals', 'Russian Manicure & BIAB')`);
+  await db.execute(sql`update coupons set min_spend = 150, title = 'AED 30 off home services over AED 150' where code = 'HOME30'`);
 }
 
 /** v3: switch an existing database to the budget price list and keep demo bookings, coupons and tiers consistent with it. */
@@ -207,7 +231,7 @@ async function run(): Promise<boolean> {
 
   const pw = (p: string) => hashPw(p);
   const [admin] = await db.insert(users).values({
-    name: "Amira Hassan", email: "971528350177", phone: "+971528350177", passwordHash: pw("lcaizxy13"), role: "admin", title: "Platform Director", avatar: px(10593047, 400),
+    name: "Amira Hassan", email: "admin@lumiere.ae", phone: "+971501110001", passwordHash: pw("admin123"), role: "admin", title: "Platform Director", avatar: px(10593047, 400),
   }).returning();
 
   const [hq] = await db.insert(partners).values({
@@ -385,17 +409,17 @@ async function run(): Promise<boolean> {
   ]);
   await db.insert(coupons).values([
     { code: "WELCOME15", title: "15% off your first booking", type: "percent", value: 15, minSpend: 100, expiresAt: "2027-12-31", reusable: true },
-    { code: "HOME30", title: "AED 30 off home services over AED 250", type: "fixed", value: 30, minSpend: 250, expiresAt: "2027-12-31", reusable: true },
+    { code: "HOME30", title: "AED 30 off home services over AED 150", type: "fixed", value: 30, minSpend: 150, expiresAt: "2027-12-31", reusable: true },
     { code: "SW-20OFF", userId: sarah.id, title: "AED 20 off — loyalty gift", type: "fixed", value: 20, minSpend: 100, expiresAt: "2027-03-31" },
     { code: "SW-BDAY20", userId: sarah.id, title: "Birthday treat — 20% off", type: "percent", value: 20, minSpend: 0, expiresAt: "2027-06-30" },
   ]);
 
   await db.insert(banners).values([
     { image: "/images/hero-dubai.jpg", titleEn: "Dubai's Most Coveted Ladies Salon", titleZh: "迪拜备受追捧的女士沙龙", subEn: "Hair, nails, lashes & skin — in our salons or the comfort of your villa.", subZh: "美发、美甲、睫毛与皮肤护理 —— 门店或您的家中尽享。", link: "/book", sort: 1 },
-    { image: px(3993467, 1920), titleEn: "Keratin & Hair Botox Rituals", titleZh: "角蛋白 & 头发肉毒素护理", subEn: "Silk-smooth, frizz-free hair for up to 5 months — from AED 250.", subZh: "顺滑无毛躁长达5个月 —— AED 250 起。", link: "/services?cat=treatments", sort: 2 },
+    { image: px(3993467, 1920), titleEn: "Keratin & Hair Botox Rituals", titleZh: "角蛋白 & 头发肉毒素护理", subEn: "Silk-smooth, frizz-free hair for up to 5 months — from AED 150.", subZh: "顺滑无毛躁长达5个月 —— AED 150 起。", link: "/services?cat=treatments", sort: 2 },
     { image: "/images/home-service.jpg", titleEn: "Luxury Beauty, Delivered Home", titleZh: "奢华美容 · 上门服务", subEn: "Certified therapists at your door across 20+ Dubai communities.", subZh: "认证美容师上门，覆盖迪拜 20+ 社区。", link: "/book?type=home", sort: 3 },
     { image: px(37710473, 1920), titleEn: "The Bridal Atelier", titleZh: "新娘造型工作室", subEn: "Makeup, hair & henna by Dubai's most sought-after bridal artists.", subZh: "迪拜顶尖新娘化妆、发型与海娜艺术家。", link: "/services?cat=packages", sort: 4 },
-    { image: px(3997384, 1920), titleEn: "Russian Manicure & BIAB", titleZh: "俄式美甲 & BIAB", subEn: "Flawless cuticle work that lasts 4 weeks — from AED 110.", subZh: "完美死皮处理，持久4周 —— AED 110 起。", link: "/services?cat=nails", sort: 5 },
+    { image: px(3997384, 1920), titleEn: "Russian Manicure & BIAB", titleZh: "俄式美甲 & BIAB", subEn: "Flawless cuticle work that lasts 4 weeks — from AED 80.", subZh: "完美死皮处理，持久4周 —— AED 80 起。", link: "/services?cat=nails", sort: 5 },
   ]);
 
   await db.insert(messages).values([

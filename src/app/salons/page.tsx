@@ -74,8 +74,8 @@ export default async function SalonsPage() {
                         <img src={m.avatar || px(3993458, 400)} alt={m.name} className="h-full w-full object-cover" />
                       </div>
                       <div className="mt-2 font-medium text-sm">{m.name}</div>
-                      <div className="text-[10px] tracking-wider uppercase text-gold">{m.title}</div>
-                      <div className="text-[10px] text-stone-400 mt-0.5">{m.skills.split(",").map((s) => catName(s, lang)).slice(0, 2).join(" · ")}</div>
+                      <div className="text-[11px] tracking-wider uppercase text-gold">{m.title}</div>
+                      <div className="text-[11px] text-stone-400 mt-0.5">{m.skills.split(",").map((s) => catName(s, lang)).slice(0, 2).join(" · ")}</div>
                     </Link>
                   ))}
                 </div>

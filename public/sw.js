@@ -25,11 +25,32 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const link = (event.notification.data && event.notification.data.link) || "/";
+  const rawLink = (event.notification.data && event.notification.data.link) || "/dispatch";
+  // keep the signed-in session (/​~sid) and language (/zh, /ar) of the open tab when following the link
+  const localize = (clientUrl, link) => {
+    try {
+      const base = new URL(clientUrl);
+      const m = base.pathname.match(/^\/(~[A-Za-z0-9_-]{16,})/);
+      const sid = m ? `/${m[1]}` : "";
+      const rest = m ? base.pathname.slice(m[0].length) : base.pathname;
+      const lm = rest.match(/^\/(zh|ar)(?=\/|$)/);
+      const locale = lm ? `/${lm[1]}` : "";
+      const clean = String(link).replace(/^\/~[A-Za-z0-9_-]{16,}/, "").replace(/^\/(zh|ar)(?=\/|$)/, "") || "/";
+      return `${base.origin}${sid}${locale}${clean.startsWith("/") ? clean : `/${clean}`}`;
+    } catch {
+      return link;
+    }
+  };
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
-      for (const c of list) { if ("focus" in c) { c.navigate(link); return c.focus(); } }
-      return self.clients.openWindow(link);
+      for (const c of list) {
+        if ("focus" in c && c.url && c.url.indexOf(self.location.origin) === 0) {
+          const target = localize(c.url, rawLink);
+          if ("navigate" in c) return c.navigate(target).then(() => c.focus()).catch(() => c.focus());
+          return c.focus();
+        }
+      }
+      return self.clients.openWindow(rawLink);
     })
   );
 });

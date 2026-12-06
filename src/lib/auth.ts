@@ -75,6 +75,16 @@ export async function getUser(): Promise<User | null> {
   return (await getAuth()).user;
 }
 
+/** Resolve a user from an explicit /~sid session token (used when the client cannot send cookies or headers). */
+export async function getAuthBySid(token: string): Promise<User | null> {
+  const sid = String(token || "").trim();
+  if (!sid) return null;
+  const [s] = await db.select().from(sessions).where(eq(sessions.id, sid));
+  if (!s || s.expiresAt.getTime() <= Date.now()) return null;
+  const [u] = await db.select().from(users).where(eq(users.id, s.userId));
+  return u && u.active ? u : null;
+}
+
 export const hashPw = (p: string) => bcrypt.hashSync(p, 10);
 export const checkPw = (p: string, h: string) => bcrypt.compareSync(p, h);
 

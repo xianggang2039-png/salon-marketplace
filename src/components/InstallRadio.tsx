@@ -48,11 +48,11 @@ export default function InstallRadio() {
 
   return (
     <div className="relative">
-      <button onClick={() => setOpen(!open)} className="btn btn-outline btn-sm whitespace-nowrap"><Smartphone size={14} />{t("Home screen (optional)", "加桌面（可选）")}</button>
+      <button onClick={() => setOpen(!open)} className="btn btn-outline btn-sm whitespace-nowrap"><Smartphone size={14} />{t("Install on phone", "安装到手机")}</button>
       {open && (
         <div className="absolute right-0 mt-2 w-72 card p-4 text-ink slide-in z-40">
-          <div className="font-display text-xl">{t("Add it to your home screen", "添加到手机主屏")}</div>
-          <p className="text-xs text-stone-500 mt-1">{t("Optional. The radio already works in any browser tab — installing just gives you an icon.", "可选。对讲在普通浏览器标签里就能用，安装只是多一个图标。")}</p>
+          <div className="font-display text-xl">{t("Install the staff app", "安装员工端应用")}</div>
+          <p className="text-xs text-stone-500 mt-1">{t("Installs the website as an app. Same account, same radio.", "把网站安装为应用，账号与对讲与网页完全一致。")}</p>
           <ol className="text-xs text-stone-600 mt-3 space-y-1.5 list-decimal list-inside">
             {ios ? (
               <>
@@ -67,7 +67,7 @@ export default function InstallRadio() {
             )}
           </ol>
           {prompt && <button onClick={install} className="btn btn-gold btn-sm w-full mt-3"><Smartphone size={13} />{t("Install now", "立即安装")}</button>}
-          <p className="text-[10px] text-stone-400 mt-3 leading-relaxed">{t("This is a PWA, not an APK/IPA. With listening mode on, the browser keeps an audio session so dispatch voice keeps playing while the screen is off; a closed tab relies on push alerts.", "这是 PWA，不是 APK/IPA。开启常听模式后，浏览器会保持音频会话，息屏时对讲语音仍会继续播放；标签被关闭时则靠推送提醒。")}</p>
+          <p className="text-[11px] text-stone-400 mt-3 leading-relaxed">{t("This is a PWA, not an APK/IPA. Lock-screen alerts arrive as push notifications; browsers cannot auto-play audio while the screen is off.", "这是 PWA，不是 APK/IPA。锁屏提醒以推送形式送达；浏览器无法在息屏时自动播放声音。")}</p>
         </div>
       )}
     </div>

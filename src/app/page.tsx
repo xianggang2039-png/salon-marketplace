@@ -73,7 +73,7 @@ export default async function HomePage() {
           {onDutyRow.length > 0 && <AvatarRail people={onDutyRow} label={t(`On duty now (${onDutyRow.length})`, `当前在岗 (${onDutyRow.length})`)} />}
           <div className="flex items-center justify-between">
             <div className="eyebrow">{t("Browse by category", "按分类浏览")}</div>
-            <Link href="/services" className="group text-[11px] tracking-[.22em] uppercase text-gold-dark flex items-center gap-1.5">{t("Full menu", "完整菜单")}<ArrowRight size={13} className="transition group-hover:translate-x-1" /></Link>
+            <Link href="/services" className="group text-[11px] tracking-[.22em] uppercase text-gold-dark flex items-center gap-1.5 py-2">{t("Full menu", "完整菜单")}<ArrowRight size={13} className="transition group-hover:translate-x-1" /></Link>
           </div>
           <CategoryRail stats={stats} />
         </div>
@@ -102,8 +102,8 @@ export default async function HomePage() {
             />
           </div>
           <div className="grid md:grid-cols-3 gap-4 mt-6">
-            <MiniTile img={px(37710473, 240)} title={t("Bridal Atelier", "新娘造型工作室")} sub={t("Makeup, hair & henna · from AED 1,200", "妆发与海娜 · AED 1,200 起")} href="/services?cat=packages" />
-            <MiniTile img={px(5888099, 240)} title={t("Moroccan Bath", "摩洛哥浴")} sub={t("Hammam rituals · from AED 100", "传统浴疗 · AED 100 起")} href="/services?cat=spa" />
+            <MiniTile img={px(37710473, 240)} title={t("Bridal Atelier", "新娘造型工作室")} sub={t("Makeup, hair & henna · from AED 350", "妆发与海娜 · AED 350 起")} href="/services?cat=packages" />
+            <MiniTile img={px(5888099, 240)} title={t("Moroccan Bath", "摩洛哥浴")} sub={t("Hammam rituals · from AED 80", "传统浴疗 · AED 80 起")} href="/services?cat=spa" />
             <MiniTile img={px(3997390, 240)} title={t("Gift a value card", "赠送储值卡")} sub={t("Up to +15% bonus credit", "最高赠送 15% 余额")} href="/membership#cards" />
           </div>
         </div>
@@ -163,7 +163,7 @@ export default async function HomePage() {
             <img src={px(7195809, 900)} alt="" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" />
             <div className="absolute bottom-0 p-8 text-white">
-              <div className="text-[10px] tracking-[.3em] uppercase text-gold-light">{t("Lumière partners", "Lumière 合作伙伴")}</div>
+              <div className="text-[11px] tracking-[.3em] uppercase text-gold-light">{t("Lumière partners", "Lumière 合作伙伴")}</div>
               <div className="font-display text-3xl mt-2 text-balance">{t("Own a salon or work freelance?", "拥有沙龙或是独立美容师？")}</div>
               <p className="text-white/70 text-sm mt-2">{t("Get bookings, manage your team, commission and stock — all in one dashboard.", "接单、团队、佣金与库存，一个后台全部搞定。")}</p>
               <Link href="/join" className="btn btn-gold btn-sm mt-5">{t("Become a partner", "申请合作")} <ArrowRight size={13} /></Link>
@@ -191,7 +191,7 @@ function MembershipBandLite({ lang }: { lang: string }) {
       </div>
       <div className="grid grid-cols-3 gap-3">
         {[["1 pt", t("per AED", "每 AED")], ["4", t("tiers", "个等级")], ["+15%", t("bonus credit", "储值赠送")]].map(([a, b]) => (
-          <div key={b} className="glass-dark rounded-2xl p-5 text-center"><div className="num text-3xl">{a}</div><div className="text-[10px] tracking-widest uppercase text-white/60 mt-1.5">{b}</div></div>
+          <div key={b} className="glass-dark rounded-2xl p-5 text-center"><div className="num text-3xl">{a}</div><div className="text-[11px] tracking-widest uppercase text-white/60 mt-1.5">{b}</div></div>
         ))}
       </div>
     </div>

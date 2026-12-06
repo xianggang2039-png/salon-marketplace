@@ -49,7 +49,7 @@ export default async function MembershipPage() {
             <Link href="/account?tab=wallet" className="btn btn-dark mt-8">{t("My wallet", "我的卡券")} <ArrowRight size={13} /></Link>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
-            {[[t("Pay AED 500", "充 AED 500"), t("Get AED 550", "得 AED 550"), "from-gold to-gold-dark"], [t("Pay AED 1,000", "充 AED 1,000"), t("Get AED 1,150", "得 AED 1,150"), "from-cocoa to-ink"], [t("10 × Gel Mani-Pedi", "10 次凝胶手足"), t("AED 1,250 · save 250", "AED 1,250 · 省 250"), "from-rose to-cocoa"], [t("6 × Blow Dry", "6 次吹造型"), t("AED 250 · save 50", "AED 250 · 省 50"), "from-stone-500 to-stone-800"]].map(([a, b, g]) => (
+            {[[t("Pay AED 500", "充 AED 500"), t("Get AED 550", "得 AED 550"), "from-gold to-gold-dark"], [t("Pay AED 1,000", "充 AED 1,000"), t("Get AED 1,150", "得 AED 1,150"), "from-cocoa to-ink"], [t("10 × Gel Mani-Pedi", "10 次凝胶手足"), t("AED 890 · save 100", "AED 890 · 省 100"), "from-rose to-cocoa"], [t("6 × Blow Dry", "6 次吹造型"), t("AED 250 · save 50", "AED 250 · 省 50"), "from-stone-500 to-stone-800"]].map(([a, b, g]) => (
               <div key={a} className={`rounded-3xl p-6 text-white bg-gradient-to-br ${g} shadow-xl card-hover aspect-[1.6/1] flex flex-col justify-between`}>
                 <div className="flex justify-between"><span className="font-display tracking-[.2em] notranslate" translate="no">LUMIÈRE</span><Wallet size={18} /></div>
                 <div><div className="font-display text-2xl">{a}</div><div className="text-sm opacity-80">{b}</div></div>
@@ -63,7 +63,7 @@ export default async function MembershipPage() {
         <div className="mx-auto max-w-7xl px-5">
           <div className="eyebrow">{t("Exclusive offers", "专属优惠")}</div><h2 className="section-title mt-3 mb-10">{t("This month at Lumière", "本月精选")}</h2>
           <div className="grid md:grid-cols-3 gap-5">
-            {[["WELCOME15", t("15% off your first booking", "首单 85 折"), t("Min. spend AED 100", "满 AED 100 可用"), Ticket], ["HOME30", t("AED 30 off home services", "上门立减 AED 30"), t("Orders over AED 250", "满 AED 250 可用"), Gift], ["BRIDAL", t("Bridal trial on us", "免费新娘试妆"), t("With Bridal Glow Package", "预订新娘焕彩套餐"), Crown]].map(([c, a, b, I]) => {
+            {[["WELCOME15", t("15% off your first booking", "首单 85 折"), t("Min. spend AED 100", "满 AED 100 可用"), Ticket], ["HOME30", t("AED 30 off home services", "上门立减 AED 30"), t("Orders over AED 150", "满 AED 150 可用"), Gift], ["BRIDAL", t("Bridal trial on us", "免费新娘试妆"), t("With Bridal Glow Package", "预订新娘焕彩套餐"), Crown]].map(([c, a, b, I]) => {
               const Ico = I as typeof Ticket;
               return (
                 <div key={c as string} className="relative card p-8 card-hover overflow-hidden">

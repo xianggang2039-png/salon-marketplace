@@ -181,8 +181,8 @@ export default function BookingWizard(props: {
       <div ref={topRef} className="sticky top-[72px] z-30 bg-ivory/95 backdrop-blur border-b hairline scroll-mt-[72px]">
         <div className="mx-auto max-w-7xl px-4 sm:px-5 py-3 flex items-center gap-1 sm:gap-2">
           {steps.map((s, i) => (
-            <button key={s} disabled={i > step} onClick={() => goto(i)} className={`flex items-center gap-2 flex-1 sm:flex-none rounded-full px-2 sm:px-3.5 py-1.5 text-xs transition ${i === step ? "bg-ink text-white" : i < step ? "bg-gold/15 text-gold-dark" : "text-stone-400"}`}>
-              <span className={`h-5 w-5 rounded-full grid place-items-center text-[10px] shrink-0 ${i === step ? "bg-gold text-white" : i < step ? "bg-gold text-white" : "bg-stone-200 text-stone-500"}`}>{i < step ? <Check size={11} /> : i + 1}</span>
+            <button key={s} disabled={i > step} onClick={() => goto(i)} className={`flex items-center gap-2 flex-1 sm:flex-none rounded-full px-2 sm:px-3.5 py-2 min-h-[40px] sm:min-h-0 text-xs transition ${i === step ? "bg-ink text-white" : i < step ? "bg-gold/15 text-gold-dark" : "text-stone-400"}`}>
+              <span className={`h-5 w-5 rounded-full grid place-items-center text-[11px] shrink-0 ${i === step ? "bg-gold text-white" : i < step ? "bg-gold text-white" : "bg-stone-200 text-stone-500"}`}>{i < step ? <Check size={11} /> : i + 1}</span>
               <span className={`truncate ${i === step ? "" : "hidden sm:inline"}`}>{s}</span>
             </button>
           ))}
@@ -209,7 +209,7 @@ export default function BookingWizard(props: {
                     <button key={c.slug} onClick={() => setCat(c.slug)} className={`shrink-0 flex items-center gap-2 pr-4 pl-1 py-1 rounded-full border ${cat === c.slug ? "bg-ink text-white border-ink" : "bg-white border-gold/20"}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={px(c.img, 100)} alt="" className="h-8 w-8 rounded-full object-cover" /><span className="text-xs whitespace-nowrap">{lang === "zh" ? c.zh : c.en}</span>
-                      {n > 0 && <span className="h-4 min-w-4 px-1 rounded-full bg-gold text-white text-[10px] grid place-items-center">{n}</span>}
+                      {n > 0 && <span className="h-4 min-w-4 px-1 rounded-full bg-gold text-white text-[11px] grid place-items-center">{n}</span>}
                     </button>
                   );
                 })}
@@ -245,7 +245,7 @@ export default function BookingWizard(props: {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={p.image || px(7195800, 400)} alt="" className="w-28 sm:w-32 object-cover shrink-0" />
                       <div className="p-4 min-w-0">
-                        <div className="text-[10px] tracking-widest uppercase text-gold">{p.type === "hq" ? t("Flagship", "旗舰店") : p.type === "freelancer" ? t("Independent artist", "独立美容师") : t("Partner salon", "合作门店")}</div>
+                        <div className="text-[11px] tracking-widest uppercase text-gold">{p.type === "hq" ? t("Flagship", "旗舰店") : p.type === "freelancer" ? t("Independent artist", "独立美容师") : t("Partner salon", "合作门店")}</div>
                         <div className="font-display text-xl leading-tight mt-0.5 notranslate" translate="no">{p.name}</div>
                         <div className="text-xs text-stone-500 mt-1 flex items-start gap-1"><MapPin size={11} className="mt-0.5 shrink-0" />{type === "home" ? `${t("Serves", "服务")} ${p.area} ${t("& nearby", "及周边")}` : `${p.address}, ${p.area}`}</div>
                         <div className="text-xs mt-2 flex items-center gap-2"><Star size={11} className="fill-gold text-gold" />{p.rating}<span className="text-stone-400">· {p.openTime}–{p.closeTime}</span></div>
@@ -262,15 +262,15 @@ export default function BookingWizard(props: {
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
                     <button onClick={() => setStaffId(0)} className={`card p-4 text-center ${staffId === 0 ? "ring-2 ring-gold" : ""}`}>
                       <div className="h-20 w-20 mx-auto rounded-full bg-gradient-to-br from-gold-light to-gold grid place-items-center text-white"><Sparkles /></div>
-                      <div className="mt-3 text-sm font-medium">{t("Any available", "任意可用")}</div><div className="text-[10px] text-stone-400">{t("Fastest confirmation", "最快确认")}</div>
+                      <div className="mt-3 text-sm font-medium">{t("Any available", "任意可用")}</div><div className="text-[11px] text-stone-400">{t("Fastest confirmation", "最快确认")}</div>
                     </button>
                     {artists.map((m) => (
                       <button key={m.id} onClick={() => setStaffId(m.id)} className={`card p-4 text-center ${staffId === m.id ? "ring-2 ring-gold" : ""}`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={m.avatar || px(3993458, 200)} alt="" className="h-20 w-20 mx-auto rounded-full object-cover" />
                         <div className="mt-3 text-sm font-medium notranslate" translate="no">{m.name}</div>
-                        <div className="text-[10px] text-gold uppercase tracking-wider">{m.title}</div>
-                        <div className="text-[10px] mt-1 flex items-center justify-center gap-1"><Star size={10} className="fill-gold text-gold" />{m.rating} {m.onDuty && <span className="text-emerald-600">· {t("On duty", "在岗")}</span>}</div>
+                        <div className="text-[11px] text-gold uppercase tracking-wider">{m.title}</div>
+                        <div className="text-[11px] mt-1 flex items-center justify-center gap-1"><Star size={10} className="fill-gold text-gold" />{m.rating} {m.onDuty && <span className="text-emerald-600">· {t("On duty", "在岗")}</span>}</div>
                       </button>
                     ))}
                   </div>
@@ -290,9 +290,9 @@ export default function BookingWizard(props: {
                     const none = !slotsFor(d).length;
                     return (
                       <button key={d} disabled={none} onClick={() => { setDate(d); setTime(""); }} className={`shrink-0 w-16 py-3 rounded-2xl text-center border transition ${date === d ? "bg-ink text-white border-ink" : none ? "bg-stone-100 text-stone-300 border-transparent" : "bg-white border-gold/20 hover:border-gold"}`}>
-                        <div className="text-[10px] uppercase tracking-wider opacity-70">{d === todayDubai() ? t("Today", "今天") : dt.toLocaleDateString(lang === "zh" ? "zh-CN" : "en-GB", { weekday: "short", timeZone: "UTC" })}</div>
+                        <div className="text-[11px] uppercase tracking-wider opacity-70">{d === todayDubai() ? t("Today", "今天") : dt.toLocaleDateString(lang === "zh" ? "zh-CN" : "en-GB", { weekday: "short", timeZone: "UTC" })}</div>
                         <div className="num text-2xl">{dt.getUTCDate()}</div>
-                        <div className="text-[10px] opacity-70">{dt.toLocaleDateString(lang === "zh" ? "zh-CN" : "en-GB", { month: "short", timeZone: "UTC" })}</div>
+                        <div className="text-[11px] opacity-70">{dt.toLocaleDateString(lang === "zh" ? "zh-CN" : "en-GB", { month: "short", timeZone: "UTC" })}</div>
                       </button>
                     );
                   })}
@@ -366,7 +366,7 @@ export default function BookingWizard(props: {
                         <button onClick={() => setCardId(null)} className={`rounded-2xl border p-4 text-left text-sm ${cardId === null ? "border-gold bg-gold/5" : "border-stone-200"}`}>{t("Don't use a card", "不使用会员卡")}</button>
                         {props.cards.map((c) => (
                           <button key={c.id} onClick={() => setCardId(c.id)} className={`rounded-2xl p-4 text-left text-white bg-gradient-to-br from-gold to-gold-dark ${cardId === c.id ? "ring-4 ring-ink/25" : "opacity-75"}`}>
-                            <div className="text-[10px] tracking-[.25em] opacity-80 notranslate" translate="no">{c.code}</div><div className="font-display text-xl">{c.name}</div>
+                            <div className="text-[11px] tracking-[.25em] opacity-80 notranslate" translate="no">{c.code}</div><div className="font-display text-xl">{c.name}</div>
                             <div className="text-sm">{c.type === "value" ? aed(c.balance) : `${c.sessions} ${t("sessions left", "次剩余")}`}</div>
                           </button>
                         ))}

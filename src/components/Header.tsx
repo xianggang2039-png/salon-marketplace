@@ -63,8 +63,8 @@ export default function Header({ user }: { user: U }) {
     <header onMouseLeave={() => setMega(false)} className={`${dash ? "sticky" : "fixed"} top-0 inset-x-0 z-50 transition-all duration-500 ${overlay ? "bg-gradient-to-b from-ink/50 to-transparent text-white" : "bg-ivory/95 backdrop-blur-xl text-ink shadow-[0_1px_0_rgba(176,141,87,.18)]"}`}>
       <div className={`mx-auto max-w-7xl px-4 sm:px-5 flex items-center justify-between gap-3 transition-all ${dash ? "h-16" : overlay ? "h-20 sm:h-24" : "h-[72px]"}`}>
         <Link href="/" className="flex flex-col leading-none notranslate shrink-0" translate="no">
-          <span className="font-display text-[24px] sm:text-[28px] tracking-[.22em]">LUMIÈRE</span>
-          <span className={`text-[8px] sm:text-[8.5px] tracking-[.5em] mt-1 ${overlay ? "text-white/70" : "text-gold"}`}>DUBAI · LADIES SALON</span>
+          <span className="font-display text-[21px] sm:text-[28px] tracking-[.16em] sm:tracking-[.22em]">LUMIÈRE</span>
+          <span className={`text-[11px] tracking-[.3em] sm:tracking-[.5em] mt-1 ${overlay ? "text-white/70" : "text-gold-dark"}`}>DUBAI · LADIES SALON</span>
         </Link>
         <nav className="hidden lg:flex items-center gap-6 xl:gap-7 text-[11.5px] tracking-[.2em] uppercase">
           <button onMouseEnter={() => setMega(true)} onClick={() => setMega(!mega)} className="relative group py-2 flex items-center gap-1 uppercase tracking-[.2em]">
@@ -78,15 +78,15 @@ export default function Header({ user }: { user: U }) {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           <LangMenu light={overlay} compact />
           {user && <NotificationCenter light={overlay} />}
           {user ? (
             <div className="relative" ref={menuRef}>
-              <button data-testid="account-menu" onClick={() => setMenu(!menu)} className={`flex items-center gap-2 rounded-full border p-1 lg:pr-3 transition ${overlay ? "border-white/30 hover:bg-white/10" : "border-gold/30 hover:bg-cream"}`}>
+              <button data-testid="account-menu" aria-label="My account" onClick={() => setMenu(!menu)} className={`flex items-center gap-2 rounded-full border p-1 lg:pr-3 transition ${overlay ? "border-white/30 hover:bg-white/10" : "border-gold/30 hover:bg-cream"}`}>
                 <Av size={30} />
                 <span className="hidden lg:flex flex-col items-start leading-none">
-                  <span className="text-[9px] tracking-[.2em] uppercase opacity-70">{roleName(user.role)}</span>
+                  <span className="text-[11px] tracking-[.2em] uppercase opacity-70">{roleName(user.role)}</span>
                   <span className="text-xs mt-0.5 max-w-[90px] truncate notranslate" translate="no">{user.name.split(" ")[0]}</span>
                 </span>
                 <ChevronDown size={13} className={`hidden lg:block transition ${menu ? "rotate-180" : ""}`} />
@@ -95,7 +95,7 @@ export default function Header({ user }: { user: U }) {
                 <div className="absolute right-0 mt-3 w-64 card p-2 text-ink slide-in z-[90]">
                   <div className="px-3 py-3 border-b hairline mb-1 flex items-center gap-3">
                     <Av size={40} />
-                    <div className="min-w-0"><div className="font-medium text-sm truncate notranslate" translate="no">{user.name}</div><div className="text-[10px] tracking-widest uppercase text-gold">{roleName(user.role)}</div></div>
+                    <div className="min-w-0"><div className="font-medium text-sm truncate notranslate" translate="no">{user.name}</div><div className="text-[11px] tracking-widest uppercase text-gold">{roleName(user.role)}</div></div>
                   </div>
                   {user.role !== "customer" && (
                     <Link href={ROLE_HOME[user.role]} className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-ink text-white text-sm mb-1"><LayoutDashboard size={15} className="text-gold-light" />{consoleName(user.role)}<ArrowRight size={13} className="ml-auto" /></Link>
@@ -114,7 +114,7 @@ export default function Header({ user }: { user: U }) {
             </div>
           )}
           <Link href="/book" className="btn btn-gold btn-sm hidden sm:inline-flex">{t("Book now", "立即预约")}</Link>
-          <button className="lg:hidden p-1" onClick={() => setOpen(true)} aria-label="Menu"><Menu /></button>
+          <button className="lg:hidden p-2" onClick={() => setOpen(true)} aria-label="Menu"><Menu /></button>
         </div>
       </div>
 
@@ -155,7 +155,7 @@ export default function Header({ user }: { user: U }) {
           <div className="flex-1 overflow-auto px-6 py-5">
             {user ? (
               <div className="card p-4 mb-4">
-                <div className="flex items-center gap-3"><Av size={44} /><div className="min-w-0"><div className="font-medium truncate notranslate" translate="no">{user.name}</div><div className="text-[10px] tracking-widest uppercase text-gold">{roleName(user.role)}</div></div></div>
+                <div className="flex items-center gap-3"><Av size={44} /><div className="min-w-0"><div className="font-medium truncate notranslate" translate="no">{user.name}</div><div className="text-[11px] tracking-widest uppercase text-gold">{roleName(user.role)}</div></div></div>
                 <div className="grid grid-cols-2 gap-2 mt-4">
                   {user.role !== "customer" && <Link href={ROLE_HOME[user.role]} className="btn btn-dark btn-sm col-span-2"><LayoutDashboard size={13} />{consoleName(user.role)}</Link>}
                   <Link href="/account" className="btn btn-outline btn-sm">{t("Member centre", "会员中心")}</Link>

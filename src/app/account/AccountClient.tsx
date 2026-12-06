@@ -35,7 +35,7 @@ export function Timeline({ b }: { b: Bk }) {
           <div key={k as string} className="flex items-center flex-1 last:flex-none">
             <div className="flex flex-col items-center">
               <span className={`h-8 w-8 rounded-full grid place-items-center ${on ? "bg-gold text-white" : "bg-cream text-stone-400"} ${b.status === k ? "pulse-ring" : ""}`}><Ico size={14} /></span>
-              <span className={`text-[10px] mt-1 whitespace-nowrap ${on ? "text-ink" : "text-stone-400"}`}>{l as string}</span>
+              <span className={`text-[11px] mt-1 whitespace-nowrap ${on ? "text-ink" : "text-stone-400"}`}>{l as string}</span>
             </div>
             {i < steps.length - 1 && <div className={`h-0.5 flex-1 mx-1 mb-4 ${cur > order.indexOf(k as string) ? "bg-gold" : "bg-cream"}`} />}
           </div>
@@ -77,7 +77,7 @@ export default function AccountClient({ tab, user, bookings, cards, coupons }: {
       {b.status !== "cancelled" && b.status !== "pending" && <Timeline b={b} />}
       <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-gold/10">
         <div className="flex items-center gap-2">
-          {b.staff ? <><Avatar src={b.staff.avatar} name={b.staff.name} size={34} /><div><div className="text-sm">{b.staff.name}</div><div className="text-[10px] text-gold uppercase tracking-wider">{b.staff.title}</div></div></> : <span className="text-xs text-stone-400">{t("Artist to be assigned", "待分配美容师")}</span>}
+          {b.staff ? <><Avatar src={b.staff.avatar} name={b.staff.name} size={34} /><div><div className="text-sm">{b.staff.name}</div><div className="text-[11px] text-gold uppercase tracking-wider">{b.staff.title}</div></div></> : <span className="text-xs text-stone-400">{t("Artist to be assigned", "待分配美容师")}</span>}
         </div>
         <div className="flex flex-wrap gap-2">
           {b.staff && !["completed", "cancelled"].includes(b.status) && <WaButton phone={b.staff.phone} small text={`Hi ${b.staff.name}, about booking ${b.code}`} />}
@@ -128,12 +128,12 @@ export default function AccountClient({ tab, user, bookings, cards, coupons }: {
                   <Avatar src={user.avatar} name={user.name} size={60} />
                   <div className="min-w-0 flex-1">
                     <div className="font-display text-2xl leading-tight truncate notranslate" translate="no">{user.name}</div>
-                    <div className="text-[10px] tracking-[.3em] text-gold-light mt-1 flex items-center gap-1.5"><Crown size={12} />PRIVÉ · {user.tier.toUpperCase()}</div>
+                    <div className="text-[11px] tracking-[.3em] text-gold-light mt-1 flex items-center gap-1.5"><Crown size={12} />PRIVÉ · {user.tier.toUpperCase()}</div>
                   </div>
                   <Link href="/account?tab=profile" aria-label="Profile" className="h-9 w-9 rounded-full bg-white/10 grid place-items-center hover:bg-white/20"><Settings2 size={16} /></Link>
                 </div>
                 <div className="relative flex justify-between items-end mt-7">
-                  <div><div className="text-[10px] tracking-widest text-white/50">{t("POINTS", "积分")}</div><div className="num text-4xl text-gold-light">{user.points.toLocaleString()}</div></div>
+                  <div><div className="text-[11px] tracking-widest text-white/50">{t("POINTS", "积分")}</div><div className="num text-4xl text-gold-light">{user.points.toLocaleString()}</div></div>
                   <div className="text-right text-xs text-white/60">{t("Member since", "入会")} {new Date(user.createdAt).getFullYear()}</div>
                 </div>
                 <div className="relative mt-4 h-1.5 rounded-full bg-white/15"><div className="h-full rounded-full bg-gold-light" style={{ width: `${pct}%` }} /></div>
@@ -141,7 +141,7 @@ export default function AccountClient({ tab, user, bookings, cards, coupons }: {
               </div>
               <div className="card grid grid-cols-3 divide-x divide-gold/15 text-center">
                 {([[user.points.toLocaleString(), t("Points", "积分")], [aed(balance), t("Card balance", "卡内余额")], [String(coupons.filter((c) => c.status === "active").length), t("Coupons", "优惠券")]] as const).map(([v, l]) => (
-                  <Link key={l} href="/account?tab=wallet" className="py-4 px-1 hover:bg-ivory first:rounded-l-[1.25rem] last:rounded-r-[1.25rem]"><div className="num text-2xl leading-none">{v}</div><div className="text-[10px] uppercase tracking-wider text-stone-500 mt-1.5">{l}</div></Link>
+                  <Link key={l} href="/account?tab=wallet" className="py-4 px-1 hover:bg-ivory first:rounded-l-[1.25rem] last:rounded-r-[1.25rem]"><div className="num text-lg sm:text-2xl leading-none truncate">{v}</div><div className="text-[11px] uppercase tracking-wider text-stone-500 mt-1.5">{l}</div></Link>
                 ))}
               </div>
               <Link href="/book" className="btn btn-gold w-full">{t("Book a new treatment", "预约新项目")}</Link>
@@ -149,13 +149,13 @@ export default function AccountClient({ tab, user, bookings, cards, coupons }: {
             </div>
             <div className="space-y-5 min-w-0">
               <div className="card p-5">
-                <div className="flex items-center justify-between"><div className="font-display text-2xl">{t("My bookings", "我的预约")}</div><Link href="/account?tab=bookings" className="text-[11px] tracking-[.2em] uppercase text-gold-dark flex items-center gap-1">{t("All", "全部")}<ChevronRight size={13} /></Link></div>
+                <div className="flex items-center justify-between"><div className="font-display text-2xl">{t("My bookings", "我的预约")}</div><Link href="/account?tab=bookings" className="text-[11px] tracking-[.2em] uppercase text-gold-dark flex items-center gap-1 py-2">{t("All", "全部")}<ChevronRight size={13} /></Link></div>
                 <div className="grid grid-cols-5 gap-1 mt-4 text-center">
                   {status.map(([I, n, l]) => (
                     <Link key={l} href="/account?tab=bookings" className="relative rounded-xl py-3 hover:bg-cream">
                       <I size={22} className="mx-auto text-gold" strokeWidth={1.5} />
-                      {n > 0 && <span className="absolute top-1.5 left-1/2 ml-2 text-[10px] rounded-full bg-rose text-white px-1 min-w-[16px]">{n}</span>}
-                      <div className="text-[10.5px] mt-1.5 text-stone-600 leading-tight">{l}</div>
+                      {n > 0 && <span className="absolute top-1.5 left-1/2 ml-2 text-[11px] rounded-full bg-rose text-white px-1 min-w-[16px]">{n}</span>}
+                      <div className="text-[11px] mt-1.5 text-stone-600 leading-tight">{l}</div>
                     </Link>
                   ))}
                 </div>
@@ -189,7 +189,7 @@ export default function AccountClient({ tab, user, bookings, cards, coupons }: {
               {cards.map((c) => (
                 <div key={c.id} className="card overflow-hidden">
                   <div className={`p-6 text-white bg-gradient-to-br ${c.type === "value" ? "from-gold to-gold-dark" : "from-cocoa to-ink"}`}>
-                    <div className="flex justify-between text-[10px] tracking-[.3em]"><span>{c.code}</span><span>{c.status.toUpperCase()}</span></div>
+                    <div className="flex justify-between text-[11px] tracking-[.3em]"><span>{c.code}</span><span>{c.status.toUpperCase()}</span></div>
                     <div className="font-display text-3xl mt-6">{c.name}</div>
                     <div className="flex justify-between items-end mt-3"><div className="font-display text-4xl">{c.type === "value" ? aed(c.balance) : `${c.sessions} ${t("sessions", "次")}`}</div><div className="text-xs opacity-70">{t("Valid till", "有效期至")} {c.expiresAt || "—"}</div></div>
                   </div>

@@ -27,10 +27,10 @@ export function CardsPanel({ cards, tx, customers, services }: { cards: CardRow[
         {list.map((c) => (
           <div key={c.id} className={`rounded-3xl overflow-hidden shadow-xl ${c.status !== "active" ? "opacity-50" : ""}`}>
             <div className={`p-6 text-white bg-gradient-to-br ${c.type === "value" ? "from-gold to-gold-dark" : "from-cocoa to-ink"}`}>
-              <div className="flex justify-between text-[10px] tracking-[.25em]"><span>{c.code}</span><span>{c.status.toUpperCase()}</span></div>
+              <div className="flex justify-between text-[11px] tracking-[.25em]"><span>{c.code}</span><span>{c.status.toUpperCase()}</span></div>
               <div className="font-display text-2xl mt-4">{c.name}</div>
               <div className="text-sm opacity-80">{cn(c.userId)}</div>
-              <div className="flex justify-between items-end mt-3"><div className="font-display text-3xl">{c.type === "value" ? aed(c.balance) : `${c.sessions} ${t("sessions", "次")}`}</div><div className="text-[10px] opacity-70">{t("exp", "到期")} {c.expiresAt}</div></div>
+              <div className="flex justify-between items-end mt-3"><div className="font-display text-3xl">{c.type === "value" ? aed(c.balance) : `${c.sessions} ${t("sessions", "次")}`}</div><div className="text-[11px] opacity-70">{t("exp", "到期")} {c.expiresAt}</div></div>
             </div>
             <div className="bg-white p-3 flex gap-2">
               <button onClick={() => setTop({ card: c, amount: "", sessions: "", note: "" })} className="btn btn-outline btn-sm flex-1">{t("Top up", "充值")}</button>

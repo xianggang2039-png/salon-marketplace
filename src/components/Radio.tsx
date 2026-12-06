@@ -286,7 +286,7 @@ function GroupAdmin({ partners, onChanged, groups, onPulled }: { partners: { id:
 }
 
 /* ---------- radio console ---------- */
-export default function Radio({ partnerOptions }: { partnerOptions?: { id: number; name: string }[] }) {
+export default function Radio({ partnerOptions }: { partnerOptions?: { id: number; name: string }[]; currentUser?: { id: number; name: string; role: string; partnerId: number | null } | null }) {
   const { t } = useLang();
   const [me, setMe] = useState<{ id: number; name: string; role: string; partnerId: number | null; hasRadio: boolean } | null>(null);
   const [groups, setGroups] = useState<Group[]>([]);

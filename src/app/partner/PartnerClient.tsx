@@ -49,7 +49,7 @@ export default function PartnerClient({ tab, me, partner, team, data, withId }: 
   const accent = (
     <div className="space-y-2">
       <button disabled={busy} onClick={() => act({ action: "partner.save", id: partner.id, online: !partner.online })} className={`w-full rounded-2xl p-3 flex items-center justify-between text-white ${partner.online ? "bg-emerald-600" : "bg-stone-600"}`}>
-        <span className="text-left"><span className="block text-[10px] tracking-widest uppercase opacity-80">{t("Accepting bookings", "接单状态")}</span><span className="font-display text-lg">{partner.online ? t("Online", "营业中") : t("Paused", "已暂停")}</span></span><Power size={18} />
+        <span className="text-left"><span className="block text-[11px] tracking-widest uppercase opacity-80">{t("Accepting bookings", "接单状态")}</span><span className="font-display text-lg">{partner.online ? t("Online", "营业中") : t("Paused", "已暂停")}</span></span><Power size={18} />
       </button>
       {me.skills && <Link href="/staff" className="w-full rounded-2xl p-3 flex items-center gap-2 bg-gold text-white text-sm"><Briefcase size={16} />{t("My jobs & clock-in", "我的接单与打卡")}</Link>}
     </div>
@@ -67,7 +67,7 @@ export default function PartnerClient({ tab, me, partner, team, data, withId }: 
       )}
       {cur.k === "inventory" && <InventoryPanel isAdmin={false} warehouses={data.warehouses as WarehouseRow[]} items={data.items as ItemRow[]} moves={data.moves as MoveRow[]} partners={[partner]} users={team} requests={(data.requests as never[]) || []} />}
       {cur.k === "redeem" && <RedeemPanel />}
-      {cur.k === "radio" && <Radio />}
+      {cur.k === "radio" && <Radio currentUser={{ id: me.id, name: me.name, role: me.role, partnerId: me.partnerId ?? null }} />}
       {cur.k === "messages" && <Chat initialWith={withId || undefined} />}
       {cur.k === "broadcast" && <BroadcastPanel isAdmin={false} users={team} />}
       {cur.k === "settings" && (

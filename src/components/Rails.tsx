@@ -48,7 +48,7 @@ export function ServiceScrollCard({ s }: { s: S }) {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent" />
         {s.home && <span className="absolute top-3 left-3 chip glass-dark"><Home size={11} />{t("Home", "上门")}</span>}
         <div className="absolute bottom-0 inset-x-0 p-3.5 text-white">
-          <div className="text-[9px] tracking-[.2em] uppercase text-gold-light">{catName(s.category, lang)}</div>
+          <div className="text-[11px] tracking-[.2em] uppercase text-gold-light">{catName(s.category, lang)}</div>
           <div className="font-display text-lg leading-tight line-clamp-2 mt-0.5">{lang === "zh" ? s.nameZh : s.nameEn}</div>
           <div className="flex items-center justify-between mt-1.5 text-xs">
             <span className="text-gold-light">{aed(s.price)}</span>
@@ -73,8 +73,8 @@ export function ArtistScrollCard({ a }: { a: A }) {
         <span className="absolute top-3 right-3 chip glass-dark"><Star size={10} className="fill-gold-light text-gold-light" />{a.rating.toFixed(1)}</span>
         <div className="absolute bottom-0 inset-x-0 p-3.5 text-white">
           <div className="font-display text-xl leading-tight notranslate" translate="no">{a.name}</div>
-          <div className="text-[10px] tracking-[.18em] uppercase text-gold-light mt-0.5 truncate">{a.title}</div>
-          <div className="flex gap-1 mt-2 flex-wrap">{a.skills.split(",").filter(Boolean).slice(0, 2).map((s) => <span key={s} className="chip glass-dark !text-[9px] !py-0.5">{catName(s, lang)}</span>)}</div>
+          <div className="text-[11px] tracking-[.18em] uppercase text-gold-light mt-0.5 truncate">{a.title}</div>
+          <div className="flex gap-1 mt-2 flex-wrap">{a.skills.split(",").filter(Boolean).slice(0, 2).map((s) => <span key={s} className="chip glass-dark !text-[11px] !py-0.5">{catName(s, lang)}</span>)}</div>
         </div>
       </div>
     </Link>
@@ -91,7 +91,7 @@ export function PhotoTile({ src, title, sub, href }: { src: string; title: strin
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
         <div className="absolute bottom-0 inset-x-0 p-3 text-white">
           <div className="font-display text-lg leading-tight line-clamp-1">{title}</div>
-          {sub && <div className="text-[10px] text-white/70 mt-0.5 line-clamp-1">{sub}</div>}
+          {sub && <div className="text-[11px] text-white/70 mt-0.5 line-clamp-1">{sub}</div>}
         </div>
       </div>
     </Link>
@@ -156,7 +156,7 @@ export function AvatarRail({ people, label }: { people: { id: number; name: stri
         {people.map((p) => (
           <Link key={p.id} href={`/book?staff=${p.id}&partner=${p.partnerId}`} className="snap-start shrink-0 flex items-center gap-2.5 rounded-2xl border hairline bg-white pr-4 pl-2 py-2 hover:border-gold transition">
             <Avatar src={p.avatar} name={p.name} size={36} />
-            <div className="min-w-0"><div className="text-xs font-medium truncate notranslate" translate="no">{p.name}</div><div className="text-[10px] text-stone-500 flex items-center gap-1"><Sparkles size={9} className="text-gold" />{p.title || ""}</div></div>
+            <div className="min-w-0"><div className="text-xs font-medium truncate notranslate" translate="no">{p.name}</div><div className="text-[11px] text-stone-500 flex items-center gap-1"><Sparkles size={9} className="text-gold" />{p.title || ""}</div></div>
           </Link>
         ))}
       </ScrollRow>

@@ -48,7 +48,7 @@ export function CategoryRail({ stats }: { stats: Record<string, { n: number; min
               </div>
             </div>
             <div className="mt-2.5 text-[12px] leading-tight font-medium group-hover:text-gold-dark transition">{lang === "zh" ? c.zh : c.en}</div>
-            <div className="text-[10.5px] text-stone-400 mt-0.5">{t("from", "起")} {aed(stats[c.slug]?.min || 0)}</div>
+            <div className="text-[11px] text-stone-400 mt-0.5">{t("from", "起")} {aed(stats[c.slug]?.min || 0)}</div>
           </Link>
         ))}
       </div>
@@ -65,7 +65,7 @@ export function WelcomeBack({ name, avatar, booking }: { name: string; avatar: s
     <div className="card px-4 py-3.5 sm:px-5 flex flex-wrap items-center gap-4">
       <Avatar src={booking?.staffAvatar || avatar} name={booking?.staff || name} size={46} />
       <div className="flex-1 min-w-[200px]">
-        <div className="text-[10px] tracking-[.22em] uppercase text-gold">{t(`Welcome back, ${name.split(" ")[0]}`, `欢迎回来，${name}`)}</div>
+        <div className="text-[11px] tracking-[.22em] uppercase text-gold">{t(`Welcome back, ${name.split(" ")[0]}`, `欢迎回来，${name}`)}</div>
         <div className="font-display text-xl leading-tight truncate">{booking ? `${booking.today ? t("Today", "今天") : booking.date} · ${booking.time} — ${booking.services}` : t("Ready for your next ritual?", "准备好下一次护理了吗？")}</div>
         {booking && <div className="text-xs text-stone-500">{booking.staff ? t(`with ${booking.staff}`, `美容师：${booking.staff}`) : t("Your artist is being assigned", "正在为您分配美容师")}</div>}
       </div>
@@ -83,7 +83,7 @@ export function ModeCard({ img, kicker, icon, title, desc, stats, points, href, 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/5 to-transparent" />
-        <span className="absolute top-5 left-5 chip glass-dark !px-3 !py-1.5 tracking-[.15em] uppercase text-[10px]">{icon}{kicker}</span>
+        <span className="absolute top-5 left-5 chip glass-dark !px-3 !py-1.5 tracking-[.15em] uppercase text-[11px]">{icon}{kicker}</span>
         <h3 className="absolute bottom-0 inset-x-0 p-6 font-display text-3xl sm:text-4xl leading-tight text-white text-balance">{title}</h3>
       </div>
       <div className="p-6 flex-1 flex flex-col">
@@ -92,7 +92,7 @@ export function ModeCard({ img, kicker, icon, title, desc, stats, points, href, 
           {stats.map(([v, l]) => (
             <div key={l} className="py-4 px-2 text-center">
               <div className="num text-[28px] leading-none">{v}</div>
-              <div className="text-[10px] tracking-[.14em] uppercase text-stone-400 mt-1.5">{l}</div>
+              <div className="text-[11px] tracking-[.14em] uppercase text-stone-400 mt-1.5">{l}</div>
             </div>
           ))}
         </div>
@@ -148,7 +148,7 @@ export function TrendingGrid({ services }: { services: S[] }) {
             <span className="absolute top-4 left-4 num text-white/90 text-lg">{String(k + 1).padStart(2, "0")}</span>
             {s.home && <span className="absolute top-4 right-4 chip glass-dark"><Home size={11} />{t("At home", "上门")}</span>}
             <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-white">
-              <div className="text-[10px] tracking-[.2em] uppercase text-gold-light">{catName(s.category, lang)}</div>
+              <div className="text-[11px] tracking-[.2em] uppercase text-gold-light">{catName(s.category, lang)}</div>
               <div className={`font-display leading-tight mt-1 ${k === 0 ? "text-3xl sm:text-[40px]" : "text-lg sm:text-xl"}`}>{lang === "zh" ? s.nameZh : s.nameEn}</div>
               <div className="flex items-center justify-between mt-2 text-sm">
                 <span><span className="text-gold-light">{aed(s.price)}</span><span className="text-white/60"> · {s.duration} {t("min", "分钟")}</span></span>
@@ -196,10 +196,10 @@ export function ArtistCard({ a }: { a: { id: number; name: string; avatar: strin
         <span className="absolute top-3 right-3 chip glass-dark"><Star size={10} className="fill-gold-light text-gold-light" />{a.rating.toFixed(1)}</span>
         <div className="absolute bottom-0 inset-x-0 p-4 text-white">
           <div className="font-display text-2xl leading-tight notranslate" translate="no">{a.name}</div>
-          <div className="text-[10px] tracking-[.2em] uppercase text-gold-light mt-0.5">{a.title}</div>
+          <div className="text-[11px] tracking-[.2em] uppercase text-gold-light mt-0.5">{a.title}</div>
         </div>
       </div>
-      <div className="flex flex-wrap gap-1 mt-3">{a.skills.split(",").filter(Boolean).slice(0, 3).map((s) => <span key={s} className="chip bg-cream text-[10px]">{catName(s, lang)}</span>)}</div>
+      <div className="flex flex-wrap gap-1 mt-3">{a.skills.split(",").filter(Boolean).slice(0, 3).map((s) => <span key={s} className="chip bg-cream text-[11px]">{catName(s, lang)}</span>)}</div>
     </Link>
   );
 }
@@ -229,10 +229,10 @@ export function MembershipBand() {
           ))}
         </div>
         <div className="mt-8">
-          <div className="text-[10px] tracking-[.25em] uppercase text-white/45 mb-3">{t("This month · tap to copy", "本月优惠 · 点击复制")}</div>
+          <div className="text-[11px] tracking-[.25em] uppercase text-white/45 mb-3">{t("This month · tap to copy", "本月优惠 · 点击复制")}</div>
           <div className="flex flex-wrap gap-2">
             <CopyCode code="WELCOME15" label={t("15% off first visit", "首单 85 折")} />
-            <CopyCode code="HOME30" label={t("AED 30 off home visits over 250", "上门满 250 减 30")} />
+            <CopyCode code="HOME30" label={t("AED 30 off home visits over 150", "上门满 150 减 30")} />
           </div>
         </div>
         <div className="flex flex-wrap gap-3 mt-8">
@@ -244,7 +244,7 @@ export function MembershipBand() {
         {tiers.map(([n, g], k) => (
           <div key={n} className={`fan-card w-[250px] sm:w-[300px] aspect-[1.6/1] rounded-2xl p-5 text-white shadow-2xl bg-gradient-to-br ${g} flex flex-col justify-between`}>
             <div className="flex justify-between"><span className="font-display tracking-[.2em] notranslate" translate="no">LUMIÈRE</span>{k === 3 ? <Crown size={18} /> : <Gem size={18} />}</div>
-            <div><div className="text-[9px] tracking-[.3em] opacity-80">PRIVÉ MEMBER</div><div className="font-display text-3xl">{n}</div></div>
+            <div><div className="text-[11px] tracking-[.3em] opacity-80">PRIVÉ MEMBER</div><div className="font-display text-3xl">{n}</div></div>
           </div>
         ))}
       </div>
@@ -268,7 +268,7 @@ export function RatingSummary() {
         ))}
       </div>
       <div className="grid grid-cols-3 gap-2 text-center border-t hairline mt-6 pt-5">
-        {[["98%", t("rebook", "复购率")], ["12′", t("avg. reply", "平均回复")], ["0", t("hidden fees", "隐形费用")]].map(([v, l]) => <div key={l}><div className="num text-2xl">{v}</div><div className="text-[10px] tracking-wider uppercase text-stone-400">{l}</div></div>)}
+        {[["98%", t("rebook", "复购率")], ["12′", t("avg. reply", "平均回复")], ["0", t("hidden fees", "隐形费用")]].map(([v, l]) => <div key={l}><div className="num text-2xl">{v}</div><div className="text-[11px] tracking-wider uppercase text-stone-400">{l}</div></div>)}
       </div>
     </div>
   );
@@ -307,7 +307,7 @@ export function BrandsRow() {
   const { t } = useLang();
   return (
     <div className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-stone-400">
-      <span className="text-[10px] tracking-[.3em] uppercase flex items-center gap-2"><Sparkles size={12} className="text-gold" />{t("Professional brands we use", "我们使用的专业品牌")}</span>
+      <span className="text-[11px] tracking-[.3em] uppercase flex items-center gap-2"><Sparkles size={12} className="text-gold" />{t("Professional brands we use", "我们使用的专业品牌")}</span>
       {["Kérastase", "Olaplex", "Moroccanoil", "K18", "OPI", "HydraFacial", "Dior Beauty", "Charlotte Tilbury"].map((p) => <span key={p} className="font-display text-xl tracking-wide notranslate" translate="no">{p}</span>)}
     </div>
   );
@@ -346,7 +346,7 @@ export function TierCard({ n, pts, perks, dark }: { n: string; pts: string; perk
     <div className={`rounded-3xl p-6 card-hover ${dark ? "bg-ink text-white" : "card"}`}>
       <div className={`h-36 rounded-2xl bg-gradient-to-br ${grad[n]} p-5 flex flex-col justify-between text-white shadow-lg`}>
         <div className="flex justify-between"><span className="font-display text-lg tracking-[.2em] notranslate" translate="no">LUMIÈRE</span>{n === "Black" ? <Crown size={18} /> : <Gem size={18} />}</div>
-        <div><div className="text-[9px] tracking-[.3em] opacity-80">PRIVÉ MEMBER</div><div className="font-display text-3xl">{n}</div></div>
+        <div><div className="text-[11px] tracking-[.3em] opacity-80">PRIVÉ MEMBER</div><div className="font-display text-3xl">{n}</div></div>
       </div>
       <div className="mt-5 text-[11px] tracking-widest uppercase text-gold">{pts}</div>
       <ul className="mt-3 space-y-2 text-sm">{perks.map((p) => <li key={p} className="flex gap-2"><Sparkles size={13} className="text-gold shrink-0 mt-0.5" />{p}</li>)}</ul>

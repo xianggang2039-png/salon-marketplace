@@ -17,11 +17,11 @@ function Bars({ data }: { data: { d: string; rev: number; fee: number }[] }) {
       <div className="flex items-end gap-1.5 h-48">
         {data.map((x) => (
           <div key={x.d} className="flex-1 flex flex-col items-center justify-end h-full group relative">
-            <div className="absolute -top-8 hidden group-hover:block text-[10px] bg-ink text-white rounded px-2 py-1 whitespace-nowrap z-10">{x.d}: {aed(x.rev)}</div>
+            <div className="absolute -top-8 hidden group-hover:block text-[11px] bg-ink text-white rounded px-2 py-1 whitespace-nowrap z-10">{x.d}: {aed(x.rev)}</div>
             <div className="w-full rounded-t-md bg-gradient-to-t from-gold-dark to-gold-light relative" style={{ height: `${(x.rev / max) * 100}%`, minHeight: 2 }}>
               <div className="absolute bottom-0 inset-x-0 bg-ink/70 rounded-t-sm" style={{ height: `${x.rev ? (x.fee / x.rev) * 100 : 0}%` }} />
             </div>
-            <div className="text-[9px] text-stone-400 mt-1">{x.d.slice(8)}</div>
+            <div className="text-[11px] text-stone-400 mt-1">{x.d.slice(8)}</div>
           </div>
         ))}
       </div>
@@ -62,7 +62,7 @@ export function Dashboard({ done, recent, staff, top, lowStock, pendingPartners,
         <div className="card p-6"><div className="flex justify-between mb-6"><h3 className="font-display text-2xl">{t("Last 14 days", "近14天")}</h3><span className="text-sm text-stone-500">{aed(sum(done.filter((b) => chart.some((c) => c.d === b.date)), (b) => b.base))}</span></div><Bars data={chart} /></div>
         <div className="card p-6">
           <h3 className="font-display text-2xl mb-4">{t("On duty now", "当前在岗")}</h3>
-          <div className="space-y-3 max-h-64 overflow-auto">{onDuty.map((s) => <div key={s.id} className="flex items-center gap-3"><Avatar src={s.avatar} name={s.name} size={36} /><div className="flex-1"><div className="text-sm">{s.name}</div><div className="text-[10px] text-gold uppercase">{s.title}</div></div><span className="h-2 w-2 rounded-full bg-emerald-500 pulse-ring" /></div>)}{!onDuty.length && <div className="text-sm text-stone-400">{t("Nobody clocked in", "暂无人上班")}</div>}</div>
+          <div className="space-y-3 max-h-64 overflow-auto">{onDuty.map((s) => <div key={s.id} className="flex items-center gap-3"><Avatar src={s.avatar} name={s.name} size={36} /><div className="flex-1"><div className="text-sm">{s.name}</div><div className="text-[11px] text-gold uppercase">{s.title}</div></div><span className="h-2 w-2 rounded-full bg-emerald-500 pulse-ring" /></div>)}{!onDuty.length && <div className="text-sm text-stone-400">{t("Nobody clocked in", "暂无人上班")}</div>}</div>
         </div>
       </div>
       <div className="grid lg:grid-cols-[1fr_340px] gap-6">

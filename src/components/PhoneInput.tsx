@@ -40,7 +40,7 @@ export default function PhoneInput({ value, onChange, required = false, placehol
         </select>
         <ChevronDown size={13} className="absolute right-2.5 top-3.5 pointer-events-none text-stone-400" />
       </div>
-      <input type="tel" inputMode="tel" autoComplete="tel-national" className="input" required={required} value={number} onChange={(e) => update(code, e.target.value.replace(/[^\d\s()-]/g, ""))} placeholder={placeholder} />
+      <input type="tel" inputMode="tel" autoComplete="tel-national" aria-label="Phone number" className="input" required={required} value={number} onChange={(e) => update(code, e.target.value.replace(/[^\d\s()-]/g, ""))} placeholder={placeholder} />
     </div>
   );
 }

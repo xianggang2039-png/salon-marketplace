@@ -79,7 +79,7 @@ export default function HeroCarousel({ banners, onDuty }: { banners: B[]; onDuty
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={next.image} alt="" className="h-16 w-16 rounded-xl object-cover" />
           <span className="min-w-0 flex-1">
-            <span className="block text-[10px] tracking-[.25em] uppercase text-gold-light">{t("Up next", "下一张")}</span>
+            <span className="block text-[11px] tracking-[.25em] uppercase text-gold-light">{t("Up next", "下一张")}</span>
             <span className="block font-display text-lg leading-tight line-clamp-2">{lang === "zh" ? next.titleZh : next.titleEn}</span>
           </span>
           <ArrowUpRight size={16} className="opacity-60 group-hover:opacity-100 group-hover:rotate-45 transition" />
@@ -87,8 +87,8 @@ export default function HeroCarousel({ banners, onDuty }: { banners: B[]; onDuty
 
         <div className="flex items-center gap-2 mb-4">
           {banners.map((x, k) => (
-            <button key={x.id} onClick={() => setI(k)} aria-label={`Slide ${k + 1}`} className="h-[2px] flex-1 max-w-20 bg-white/25 overflow-hidden rounded">
-              <span key={`${i}-${k}-${paused}`} className={`block h-full bg-gold-light ${k < i ? "w-full" : k === i ? (paused ? "w-full opacity-50" : "progress-run") : "w-0"}`} style={k === i && !paused ? { animationDuration: `${DUR}ms` } : undefined} />
+            <button key={x.id} onClick={() => setI(k)} aria-label={`Slide ${k + 1}`} className="py-3 flex-1 max-w-24 flex items-center"><span className="block h-[2px] w-full bg-white/25 overflow-hidden rounded">
+              <span key={`${i}-${k}-${paused}`} className={`block h-full bg-gold-light ${k < i ? "w-full" : k === i ? (paused ? "w-full opacity-50" : "progress-run") : "w-0"}`} style={k === i && !paused ? { animationDuration: `${DUR}ms` } : undefined} /></span>
             </button>
           ))}
         </div>
@@ -101,7 +101,7 @@ export default function HeroCarousel({ banners, onDuty }: { banners: B[]; onDuty
                 <img src={px(c.img, 120)} alt="" className="h-10 w-10 rounded-full object-cover" />
               ) : <span className="h-10 w-10 rounded-full bg-cream grid place-items-center text-gold"><Sparkles size={16} /></span>}
               <span className="min-w-0 flex-1">
-                <span className="block text-[10px] tracking-[.2em] uppercase text-gold">{t("Treatment", "项目")}</span>
+                <span className="block text-[11px] tracking-[.2em] uppercase text-gold">{t("Treatment", "项目")}</span>
                 <span className="block font-display text-lg leading-tight truncate">{c ? (lang === "zh" ? c.zh : c.en) : t("All treatments", "全部项目")}</span>
               </span>
               <ChevronDown size={15} className={`text-stone-400 transition ${pop === "what" ? "rotate-180" : ""}`} />
@@ -113,7 +113,7 @@ export default function HeroCarousel({ banners, onDuty }: { banners: B[]; onDuty
             </div>
             <button onClick={() => setPop(pop === "when" ? "" : "when")} className="hidden md:flex items-center gap-3 rounded-[20px] px-4 py-2.5 hover:bg-cream text-left">
               <span className="h-10 w-10 rounded-full bg-cream grid place-items-center text-gold"><CalendarDays size={16} /></span>
-              <span><span className="block text-[10px] tracking-[.2em] uppercase text-gold">{t("When", "时间")}</span><span className="block font-display text-lg leading-tight">{dayLabel(day)}</span></span>
+              <span><span className="block text-[11px] tracking-[.2em] uppercase text-gold">{t("When", "时间")}</span><span className="block font-display text-lg leading-tight">{dayLabel(day)}</span></span>
             </button>
             <button onClick={go} className="col-span-2 md:col-span-1 btn btn-gold !rounded-[20px] md:!px-7 !py-4"><Search size={15} />{t("Check availability", "查看可约时间")}</button>
           </div>
@@ -138,7 +138,7 @@ export default function HeroCarousel({ banners, onDuty }: { banners: B[]; onDuty
               <div className="grid grid-cols-4 gap-2">
                 {days.map((d, k) => (
                   <button key={k} onClick={() => { setDay(k); setPop(""); }} className={`rounded-2xl py-2.5 text-center transition ${day === k ? "bg-ink text-white" : "bg-cream/60 hover:bg-cream"}`}>
-                    <div className="text-[10px] uppercase tracking-wider opacity-70">{k === 0 ? t("Today", "今天") : k === 1 ? t("Tmrw", "明天") : d.toLocaleDateString(loc, { weekday: "short", timeZone: "UTC" })}</div>
+                    <div className="text-[11px] uppercase tracking-wider opacity-70">{k === 0 ? t("Today", "今天") : k === 1 ? t("Tmrw", "明天") : d.toLocaleDateString(loc, { weekday: "short", timeZone: "UTC" })}</div>
                     <div className="num text-2xl leading-tight">{d.getUTCDate()}</div>
                   </button>
                 ))}

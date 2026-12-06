@@ -40,7 +40,7 @@ export function MovementLog({ moves, title, showUser = false }: { moves: Movemen
         <table className="tbl"><thead><tr><th>{t("Time", "时间")}</th><th>{t("Item / SKU", "物品 / 编码")}</th><th>{t("Type", "类型")}</th><th>{t("Qty", "数量")}</th><th>{t("Method", "方式")}</th><th>{t("Booking / note", "订单 / 备注")}</th>{showUser && <th>{t("Operator", "操作人")}</th>}<th>{t("Proof", "凭证")}</th></tr></thead>
           <tbody>{list.map((m) => <tr key={m.id}>
             <td className="text-xs whitespace-nowrap">{fmtDate(m.createdAt)}</td>
-            <td><div className="font-medium">{m.item}</div><div className="font-mono text-[10px] text-stone-400">{m.sku || "—"}</div></td>
+            <td><div className="font-medium">{m.item}</div><div className="font-mono text-[11px] text-stone-400">{m.sku || "—"}</div></td>
             <td>{m.type === "in" ? <span className="chip bg-emerald-50 text-emerald-700">{t("In", "入库")}</span> : <span className="chip bg-rose/10 text-rose">{t("Out", "出库")}</span>}</td>
             <td className={`font-medium ${m.type === "in" ? "text-emerald-700" : "text-rose"}`}>{m.type === "in" ? "+" : "−"}{m.qty}</td>
             <td><span className="chip bg-cream">{methodLabel(m.method, t)}</span></td>
@@ -75,9 +75,9 @@ export function RequisitionForm({ items, onDone }: { items: ScanItem[]; onDone?:
     <div className="card p-4 sm:p-5 space-y-3">
       <h3 className="font-display text-2xl flex items-center gap-2"><Hand size={19} className="text-gold" />{t("Request materials", "申请领料")}</h3>
       <p className="text-xs text-stone-500">{t("A request does not change stock until a manager approves it.", "申请不会立即扣库存，需店长批准后才出库。")}</p>
-      <select className="input" value={itemId} onChange={(e) => setItemId(Number(e.target.value))}><option value={0}>{t("Choose an item…", "选择物品…")}</option>{items.map((i) => <option key={i.id} value={i.id}>{i.name} · {i.stock} {i.unit}</option>)}</select>
-      <div className="grid grid-cols-2 gap-2"><input className="input" type="number" min="0.01" step="0.01" value={qty} onChange={(e) => setQty(e.target.value)} placeholder={t("Qty", "数量")} /><input className="input" value={bookingCode} onChange={(e) => setBookingCode(e.target.value)} placeholder={t("Booking code", "订单号")} /></div>
-      <input className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("Purpose / treatment", "用途 / 服务项目")} />
+      <select aria-label="Item to request" className="input" value={itemId} onChange={(e) => setItemId(Number(e.target.value))}><option value={0}>{t("Choose an item…", "选择物品…")}</option>{items.map((i) => <option key={i.id} value={i.id}>{i.name} · {i.stock} {i.unit}</option>)}</select>
+      <div className="grid grid-cols-2 gap-2"><input aria-label="Quantity" className="input" type="number" min="0.01" step="0.01" value={qty} onChange={(e) => setQty(e.target.value)} placeholder={t("Qty", "数量")} /><input aria-label="Booking code" className="input" value={bookingCode} onChange={(e) => setBookingCode(e.target.value)} placeholder={t("Booking code", "订单号")} /></div>
+      <input aria-label="Purpose" className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("Purpose / treatment", "用途 / 服务项目")} />
       <button disabled={busy} onClick={submit} className="btn btn-dark w-full"><PackageCheck size={15} />{busy ? "…" : t("Send requisition", "提交领料申请")}</button>
     </div>
   );
