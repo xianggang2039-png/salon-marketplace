@@ -36,7 +36,7 @@ export default function AdminClient({ tab, me, users, staff, customers, partners
   ];
   const cur = nav.find((n) => n.k === tab) || nav[0];
   return (
-    <DashShell base="/admin" bottom={["dashboard", "bookings", "radio", "messages"]} nav={nav} tab={cur.k} title={t(cur.en, cur.zh)} user={{ name: me.name, avatar: me.avatar, sub: t("Platform admin", "平台管理员") }} adminLinks={[{ href: "/code", en: "Full source code & download", zh: "完整源码与下载" }]}>
+    <DashShell base="/admin" bottom={["dashboard", "bookings", "radio", "messages"]} nav={nav} tab={cur.k} title={t(cur.en, cur.zh)} user={{ name: me.name, avatar: me.avatar, sub: t("Platform admin", "平台管理员") }}>
       {cur.k === "dashboard" && <Dashboard isAdmin base="/admin" done={data.done as DoneRow[]} recent={data.recent as BookingRow[]} staff={staff} top={data.top as { name: string; n: number; rev: number }[]} lowStock={data.lowStock as ItemRow[]} pendingPartners={pendingPartners} />}
       {cur.k === "bookings" && <BookingsPanel isAdmin base="/admin" bookings={data.bookings as BookingRow[]} staff={staff} partners={partners} />}
       {cur.k === "customers" && <PeoplePanel kind="customer" isAdmin base="/admin" users={customers} partners={partners} stats={data.stats as Record<number, { n: number; spend: number }>} />}
