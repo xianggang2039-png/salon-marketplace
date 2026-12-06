@@ -7,7 +7,7 @@ import { useLang } from "@/components/LangProvider";
 import { CATEGORIES, aed, px } from "@/lib/utils";
 
 type S = { id: number; category: string; nameEn: string; nameZh: string; descEn: string; descZh: string; price: number; duration: number; image: string; home: boolean; popular: boolean };
-const PREVIEW = 6;
+const PREVIEW = 3;
 
 export default function ServicesBrowser({ services, initialCat, initialQ, initialHome }: { services: S[]; initialCat: string; initialQ: string; initialHome: boolean }) {
   const { t, lang, lhref } = useLang();
