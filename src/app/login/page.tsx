@@ -18,7 +18,7 @@ export default function LoginPage() {
   const [mode, setMode] = useState<"login" | "register">("login");
   useEffect(() => { if (new URLSearchParams(window.location.search).get("mode") === "register") setMode("register"); }, []);
   const [f, setF] = useState({ name: "", email: "", phone: "+971 ", password: "" });
-  const [idMode, setIdMode] = useState<"email" | "phone">("email");
+  const [idMode, setIdMode] = useState<"email" | "phone">("phone");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -62,12 +62,12 @@ export default function LoginPage() {
               <div><span className="label">{t("Full name", "姓名")}</span><input className="input" required aria-label="Full name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
             )}
             <div className="flex gap-1 bg-cream rounded-full p-1 text-xs">
-              {(["email", "phone"] as const).map((k) => <button key={k} type="button" onClick={() => setIdMode(k)} data-idmode={k} className={`flex-1 py-1.5 rounded-full ${idMode === k ? "bg-white shadow text-ink" : "text-stone-500"}`}>{k === "email" ? t("Email", "邮箱") : t("Phone", "手机号")}</button>)}
+              {(["phone", "email"] as const).map((k) => <button key={k} type="button" onClick={() => setIdMode(k)} data-idmode={k} className={`flex-1 py-1.5 rounded-full ${idMode === k ? "bg-white shadow text-ink" : "text-stone-500"}`}>{k === "email" ? t("Email", "邮箱") : t("Phone", "手机号")}</button>)}
             </div>
             {idMode === "email" ? (
               <div><span className="label">{t("Email", "邮箱")}</span><input type="email" name="email" autoComplete="email" aria-label="Email" className="input" required={idMode === "email"} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
             ) : (
-              <div><span className="label">{t("Mobile number (with country code)", "手机号（含国家区号）")}</span><PhoneInput required value={f.phone} onChange={(v) => setF({ ...f, phone: v })} /></div>
+              <div><span className="label">{t("Phone", "手机号")}</span><PhoneInput required value={f.phone} onChange={(v) => setF({ ...f, phone: v })} /></div>
             )}
             <div><span className="label">{t("Password", "密码")}</span><input type="password" name="password" aria-label="Password" className="input" required minLength={6} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></div>
             {mode === "register" && idMode === "email" && <div><span className="label">{t("Mobile / WhatsApp (optional)", "手机 / WhatsApp（选填）")}</span><PhoneInput value={f.phone} onChange={(v) => setF({ ...f, phone: v })} /></div>}
