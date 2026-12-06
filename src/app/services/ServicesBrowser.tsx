@@ -88,7 +88,7 @@ export default function ServicesBrowser({ services, initialCat, initialQ, initia
           <div className="space-y-16">
             {cats.map((c) => {
               const list = filtered.filter((s) => s.category === c.slug);
-              const expanded = !!cat || open[c.slug] || !!q;
+              const expanded = !!open[c.slug] || !!q;
               const shown = expanded ? list : list.slice(0, PREVIEW);
               return (
                 <section key={c.slug}>
