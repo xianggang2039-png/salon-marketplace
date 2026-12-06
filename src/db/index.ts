@@ -11,10 +11,15 @@ const globalForDb = globalThis as typeof globalThis & {
   __arenaNextJsPostgresqlPool?: Pool;
 };
 
+// Managed Postgres (Neon/Supabase/Render) requires TLS; local dev does not.
+const needsTls = /sslmode=require/.test(databaseUrl) || /neon\.tech|supabase\.co|render\.com/.test(databaseUrl);
+
 export const pool =
   globalForDb.__arenaNextJsPostgresqlPool ??
   new Pool({
     connectionString: databaseUrl,
+    ssl: needsTls ? { rejectUnauthorized: false } : undefined,
+    max: 5,
   });
 
 if (process.env.NODE_ENV !== "production") {
