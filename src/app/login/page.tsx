@@ -6,11 +6,11 @@ import { useLang } from "@/components/LangProvider";
 import { post, px } from "@/lib/utils";
 import PhoneInput from "@/components/PhoneInput";
 
-const ROLES = [
-  { I: UserRound, en: "Customer", zh: "客户", toEn: "Member centre", toZh: "会员中心" },
-  { I: ShieldCheck, en: "Super admin", zh: "超级管理员", toEn: "Admin console", toZh: "总后台" },
-  { I: Store, en: "Partner", zh: "加盟商", toEn: "Partner back office", toZh: "加盟商后台" },
-  { I: Scissors, en: "Staff", zh: "员工", toEn: "Staff workspace", toZh: "员工工作台" },
+const DEMO = [
+  { email: "customer@lumiere.ae", pw: "customer123", I: UserRound, en: "Customer", zh: "客户", toEn: "Member centre", toZh: "会员中心" },
+  { email: "admin@lumiere.ae", pw: "admin123", I: ShieldCheck, en: "Super admin", zh: "超级管理员", toEn: "Admin console", toZh: "总后台" },
+  { email: "partner@lumiere.ae", pw: "partner123", I: Store, en: "Partner", zh: "加盟商", toEn: "Partner back office", toZh: "加盟商后台" },
+  { email: "staff@lumiere.ae", pw: "staff123", I: Scissors, en: "Staff", zh: "员工", toEn: "Staff workspace", toZh: "员工工作台" },
 ];
 
 export default function LoginPage() {
@@ -18,6 +18,7 @@ export default function LoginPage() {
   const [mode, setMode] = useState<"login" | "register">("login");
   useEffect(() => { if (new URLSearchParams(window.location.search).get("mode") === "register") setMode("register"); }, []);
   const [f, setF] = useState({ name: "", email: "", phone: "+971 ", password: "" });
+  const [idMode, setIdMode] = useState<"email" | "phone">("email");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -30,7 +31,7 @@ export default function LoginPage() {
     // enter() uses the cookie when the browser keeps it, otherwise carries the session in the address.
     await enter(r.token, r.userId, r.redirect === "/account" && next && next.startsWith("/") ? next : r.redirect);
   };
-  const submit = (e: React.FormEvent) => { e.preventDefault(); signIn({ action: mode, ...f }); };
+  const submit = (e: React.FormEvent) => { e.preventDefault(); signIn({ action: mode, ...f, usePhone: idMode === "phone" ? "1" : "" }); };
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2 pt-[72px]">
@@ -43,7 +44,7 @@ export default function LoginPage() {
           <h2 className="font-display text-5xl mt-3 text-balance">{t("One entrance for everyone.", "统一入口，一处登录。")}</h2>
           <p className="text-white/70 mt-4">{t("Members, staff, partner salons and the platform team all sign in here — you are taken to your own space automatically.", "会员、员工、加盟商与平台管理员都在这里登录 —— 系统会自动进入各自的后台与页面。")}</p>
           <div className="grid grid-cols-2 gap-3 mt-8 max-w-md">
-            {ROLES.map((d) => <div key={d.en} className="glass rounded-2xl px-4 py-3 flex items-center gap-3"><d.I size={18} className="text-gold-light" strokeWidth={1.5} /><div><div className="text-sm">{t(d.en, d.zh)}</div><div className="text-[11px] text-white/55">→ {t(d.toEn, d.toZh)}</div></div></div>)}
+            {DEMO.map((d) => <div key={d.email} className="glass rounded-2xl px-4 py-3 flex items-center gap-3"><d.I size={18} className="text-gold-light" strokeWidth={1.5} /><div><div className="text-sm">{t(d.en, d.zh)}</div><div className="text-[11px] text-white/55">→ {t(d.toEn, d.toZh)}</div></div></div>)}
           </div>
         </div>
       </div>
@@ -58,20 +59,25 @@ export default function LoginPage() {
           </div>
           <form onSubmit={submit} className="space-y-4 mt-6">
             {mode === "register" && (
-              <>
-                <div><span className="label">{t("Full name", "姓名")}</span><input className="input" required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
-                <div><span className="label">{t("Mobile / WhatsApp", "手机 / WhatsApp")}</span><PhoneInput required value={f.phone} onChange={(v) => setF({ ...f, phone: v })} /></div>
-              </>
+              <div><span className="label">{t("Full name", "姓名")}</span><input className="input" required aria-label="Full name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
             )}
-            <div><span className="label">{t("Email or username", "邮箱或用户名")}</span><input type="text" name="email" inputMode="email" autoCapitalize="none" autoCorrect="off" autoComplete="username" placeholder={t("name@salon.com or your phone number", "邮箱或手机号")} className="input" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
-            <div><span className="label">{t("Password", "密码")}</span><input type="password" name="password" className="input" required minLength={6} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></div>
+            <div className="flex gap-1 bg-cream rounded-full p-1 text-xs">
+              {(["email", "phone"] as const).map((k) => <button key={k} type="button" onClick={() => setIdMode(k)} data-idmode={k} className={`flex-1 py-1.5 rounded-full ${idMode === k ? "bg-white shadow text-ink" : "text-stone-500"}`}>{k === "email" ? t("Email", "邮箱") : t("Phone", "手机号")}</button>)}
+            </div>
+            {idMode === "email" ? (
+              <div><span className="label">{t("Email", "邮箱")}</span><input type="email" name="email" autoComplete="email" aria-label="Email" className="input" required={idMode === "email"} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
+            ) : (
+              <div><span className="label">{t("Mobile number (with country code)", "手机号（含国家区号）")}</span><PhoneInput required value={f.phone} onChange={(v) => setF({ ...f, phone: v })} /></div>
+            )}
+            <div><span className="label">{t("Password", "密码")}</span><input type="password" name="password" aria-label="Password" className="input" required minLength={6} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></div>
+            {mode === "register" && idMode === "email" && <div><span className="label">{t("Mobile / WhatsApp (optional)", "手机 / WhatsApp（选填）")}</span><PhoneInput value={f.phone} onChange={(v) => setF({ ...f, phone: v })} /></div>}
             {err && <div className="text-sm text-rose bg-rose/10 rounded-lg px-3 py-2 flex items-start gap-2"><AlertCircle size={15} className="shrink-0 mt-0.5" />{err}</div>}
             <button disabled={busy} className="btn btn-gold w-full">{busy ? "…" : mode === "login" ? t("Sign in", "登录") : t("Create account & get AED 20", "注册并领取 AED 20")}</button>
           </form>
 
           <div className="flex items-center justify-between mt-8 text-xs">
-            <Link href="/" className="tracking-widest uppercase text-gold-dark">← {t("Back to home", "返回首页")}</Link>
-            <Link href="/join" className="text-stone-500 underline underline-offset-4">{t("Apply as a partner salon", "申请成为加盟商")}</Link>
+            <Link href="/" className="tracking-widest uppercase text-gold-dark py-2">← {t("Back to home", "返回首页")}</Link>
+            <Link href="/join" className="text-stone-500 underline underline-offset-4 py-2">{t("Apply as a partner salon", "申请成为加盟商")}</Link>
           </div>
         </div>
       </div>
