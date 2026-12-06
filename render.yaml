@@ -8,6 +8,8 @@ services:
     startCommand: npm run start -- -p $PORT -H 0.0.0.0
     healthCheckPath: /api/health
     autoDeploy: true
+    domains:
+      - salon.sonikaco.com
     envVars:
       - key: NODE_ENV
         value: production
