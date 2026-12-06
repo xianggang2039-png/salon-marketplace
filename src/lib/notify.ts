@@ -52,7 +52,7 @@ export async function notify(userIds: number[], title: string, body = "", link =
           await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600 });
         } catch (e: unknown) {
           const code = (e as { statusCode?: number })?.statusCode;
-          if (code === 404 || code === 410) await db.delete(pushSubs).where(eq(pushSubs.id, s.id));
+          if (code === 404 || code === 410 || code === 401 || code === 403) await db.delete(pushSubs).where(eq(pushSubs.id, s.id));
         }
       })
     );
